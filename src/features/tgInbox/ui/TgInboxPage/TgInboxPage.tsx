@@ -18,7 +18,9 @@ const TgInboxPage: FC = () => {
         <section className={styles.page}>
             <header className={styles.header}>
                 <h1>Telegram</h1>
-                <p className={styles.hint}>Каналы → inbox. Ingest как job (как HH). Apply из ссылок HH — следующим шагом.</p>
+                <p className={styles.hint}>
+                    Каналы → inbox. Ingest как job (как HH). Apply из ссылок HH — следующим шагом.
+                </p>
                 <div className={styles.actions}>
                     <Button variant="primary" onClick={() => void onIngest()} disabled={busy}>
                         {busy ? 'Ingest…' : 'Запустить ingest'}
