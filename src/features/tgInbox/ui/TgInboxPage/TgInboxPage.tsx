@@ -3,6 +3,7 @@ import { Button } from '@ui';
 import useTgApplyJob from '../../hooks/useTgApplyJob';
 import useTgInbox from '../../hooks/useTgInbox';
 import useTgIngestJob from '../../hooks/useTgIngestJob';
+import useTgRefreshFeedback from '../../hooks/useTgRefreshFeedback';
 import TgSourceBadge from '../TgSourceBadge/TgSourceBadge';
 import styles from './TgInboxPage.module.css';
 
@@ -17,8 +18,16 @@ const TgInboxPage: FC = () => {
         busy: applyBusy,
         error: applyError,
     } = useTgApplyJob();
+    const {
+        refreshFeedback,
+        jobId: feedbackJobId,
+        status: feedbackStatus,
+        lastEvent: feedbackEvent,
+        busy: feedbackBusy,
+        error: feedbackError,
+    } = useTgRefreshFeedback();
 
-    const busy = ingestBusy || applyBusy;
+    const busy = ingestBusy || applyBusy || feedbackBusy;
 
     const onIngest = async () => {
         await startIngest();
@@ -31,11 +40,14 @@ const TgInboxPage: FC = () => {
                 <h1>Telegram</h1>
                 <p className={styles.hint}>
                     Ingest каналов → inbox. Apply по HH-ссылке ставит job как на вкладке вакансий (нужны сохранённые
-                    HH-логин и текст отклика).
+                    HH-логин и текст отклика). Отклики обновляются через тот же HH getFeedback.
                 </p>
                 <div className={styles.actions}>
                     <Button variant="primary" onClick={() => void onIngest()} disabled={busy}>
                         {ingestBusy ? 'Ingest…' : 'Запустить ingest'}
+                    </Button>
+                    <Button variant="primary" onClick={() => void refreshFeedback()} disabled={busy}>
+                        {feedbackBusy ? 'Отклики…' : 'Обновить отклики'}
                     </Button>
                     <Button variant="primary" onClick={() => void reload()} disabled={busy}>
                         Обновить список
@@ -53,8 +65,15 @@ const TgInboxPage: FC = () => {
                         {applyEvent ? ` · ${applyEvent}` : ''}
                     </p>
                 )}
+                {(feedbackStatus || feedbackJobId) && (
+                    <p className={styles.meta}>
+                        Feedback {feedbackJobId || '—'} · {feedbackStatus || '—'}
+                        {feedbackEvent ? ` · ${feedbackEvent}` : ''}
+                    </p>
+                )}
                 {ingestError && <p className={styles.error}>{ingestError}</p>}
                 {applyError && <p className={styles.error}>{applyError}</p>}
+                {feedbackError && <p className={styles.error}>{feedbackError}</p>}
             </header>
             {loading && <p className={styles.empty}>Загрузка…</p>}
             {error && <p className={styles.error}>{error}</p>}
