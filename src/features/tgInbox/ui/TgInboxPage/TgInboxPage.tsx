@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@ui';
 import useTgApplyJob from '../../hooks/useTgApplyJob';
 import useTgInbox from '../../hooks/useTgInbox';
@@ -88,25 +89,44 @@ const TgInboxPage: FC = () => {
             {error && <p className={styles.error}>{error}</p>}
             {!loading && !error && items.length === 0 && (
                 <p className={styles.empty}>
-                    Пока пусто — ingest открытых каналов (форма Telegram слева) или кнопка ниже.
+                    Пока пусто — ingest открытых каналов (форма Telegram слева) или кнопка выше.
                 </p>
             )}
+            <p className={styles.hint}>
+                <Link to="/tg/feedback">Обратная связь Telegram</Link>
+            </p>
             <ul className={styles.list}>
                 {items.map((row) => {
                     const site = row.targetSite || (row.hhVacancyUrl ? 'hh' : null);
                     const href = row.primaryUrl || row.hhVacancyUrl || row.urls[0] || null;
                     const canApply = Boolean(site && (href || site === 'jsjob'));
+                    const when = row.postedAt || row.ingestedAt;
                     return (
                         <li key={row.id} className={styles.item}>
                             <div className={styles.rowTop}>
                                 <TgSourceBadge channel={row.channelUsername} />
                                 <TgBoardBadge site={site} />
-                                <span className={styles.meta}>{new Date(row.ingestedAt).toLocaleString()}</span>
+                                <span className={styles.meta}>{new Date(when).toLocaleString()}</span>
                             </div>
                             <h2 className={styles.title}>
                                 {row.company ? `${row.company} — ` : ''}
                                 {row.title || `msg ${row.messageId}`}
                             </h2>
+                            {(row.contactEmail || row.contactPhone) && (
+                                <p className={styles.contacts}>
+                                    {row.contactEmail ? (
+                                        <a className={styles.link} href={`mailto:${row.contactEmail}`}>
+                                            {row.contactEmail}
+                                        </a>
+                                    ) : null}
+                                    {row.contactEmail && row.contactPhone ? ' · ' : null}
+                                    {row.contactPhone ? (
+                                        <a className={styles.link} href={`tel:${row.contactPhone}`}>
+                                            {row.contactPhone}
+                                        </a>
+                                    ) : null}
+                                </p>
+                            )}
                             <div className={styles.actions}>
                                 {href ? (
                                     <a className={styles.link} href={href} target="_blank" rel="noreferrer">
