@@ -15,8 +15,8 @@ const BoardApplyForm: FC<Props> = ({ onClose, site }) => {
         <FormContainer token={null} onClose={onClose}>
             <h2>{site.formTooltip}</h2>
             <p className={styles.hint}>
-                Своя форма и своя таблица вакансий/откликов — не смешиваем с HH. Пока каркас; SERP и apply подключим по
-                площадке.
+                Своя форма и своя таблица вакансий/откликов — не смешиваем с HH/TG. SuperJob уже читает /sj/*; SERP —
+                следующий шаг.
             </p>
             <p className={styles.hint}>{site.emptyHint}</p>
             <div className={styles.actions}>

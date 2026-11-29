@@ -16,8 +16,7 @@ const form =
     (id: BoardSiteId): FC<PanelProps> =>
     (props) => <BoardApplyForm {...props} site={getBoardSite(id)} />;
 
-export const SuperJobVacanciesPage = page('superjob', 'vacancies');
-export const SuperJobFeedbackPage = page('superjob', 'feedback');
+/** SuperJob tables live in features/sjVacancies — form stays here. */
 export const SuperJobApplyForm = form('superjob');
 
 export const AvitoVacanciesPage = page('avito', 'vacancies');

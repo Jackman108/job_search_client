@@ -1,6 +1,4 @@
 export {
-    SuperJobVacanciesPage,
-    SuperJobFeedbackPage,
     SuperJobApplyForm,
     AvitoVacanciesPage,
     AvitoFeedbackPage,

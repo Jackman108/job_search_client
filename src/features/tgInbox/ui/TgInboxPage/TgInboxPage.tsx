@@ -99,7 +99,8 @@ const TgInboxPage: FC = () => {
                 {items.map((row) => {
                     const site = row.targetSite || (row.hhVacancyUrl ? 'hh' : null);
                     const href = row.primaryUrl || row.hhVacancyUrl || row.urls[0] || null;
-                    const canApply = Boolean(site && (href || site === 'jsjob'));
+                    const hhUrl = row.hhVacancyUrl || (site === 'hh' ? href : null);
+                    const canApplyHh = Boolean(hhUrl);
                     const when = row.postedAt || row.ingestedAt;
                     return (
                         <li key={row.id} className={styles.item}>
@@ -133,24 +134,20 @@ const TgInboxPage: FC = () => {
                                         {openLabel(site)}
                                     </a>
                                 ) : null}
-                                {canApply ? (
+                                {canApplyHh ? (
                                     <Button
                                         variant="primary"
                                         disabled={busy}
                                         onClick={() =>
                                             void applyFromMessage({
                                                 tgMessageId: row.id,
-                                                hhVacancyUrl: row.hhVacancyUrl,
-                                                vacancyUrl: row.primaryUrl || row.hhVacancyUrl,
+                                                hhVacancyUrl: hhUrl,
+                                                vacancyUrl: hhUrl,
                                             })
                                         }
                                     >
-                                        {applyBusy ? 'Apply…' : 'Откликнуться'}
+                                        {applyBusy ? 'Apply…' : 'Откликнуться на HH'}
                                     </Button>
-                                ) : row.urls[0] ? (
-                                    <a className={styles.link} href={row.urls[0]} target="_blank" rel="noreferrer">
-                                        Ссылка
-                                    </a>
                                 ) : null}
                             </div>
                         </li>
