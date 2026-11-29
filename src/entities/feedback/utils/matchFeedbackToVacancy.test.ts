@@ -49,4 +49,37 @@ describe('matchFeedbackToVacancy', () => {
         ]);
         expect(findFeedbackForVacancy(index, { id: 1, title_vacancy: 'DevOps-инженер' })?.id).toBe(2);
     });
+
+    it('does not cross-match duplicate titles when company differs', () => {
+        const index = buildFeedbackVacancyIndex([
+            fb({
+                id: 1,
+                vacancy_id: 0,
+                response_status: 'Отказ',
+                title_vacancy: 'DevOps-инженер',
+                title_company: 'Acme',
+            }),
+            fb({
+                id: 2,
+                vacancy_id: 0,
+                response_status: 'Приглашение',
+                title_vacancy: 'DevOps-инженер',
+                title_company: 'Beta',
+            }),
+        ]);
+        expect(
+            findFeedbackForVacancy(index, {
+                id: 99,
+                title_vacancy: 'DevOps-инженер',
+                title_company: 'Beta',
+            })?.id,
+        ).toBe(2);
+        expect(
+            findFeedbackForVacancy(index, {
+                id: 98,
+                title_vacancy: 'DevOps-инженер',
+                title_company: 'Acme',
+            })?.id,
+        ).toBe(1);
+    });
 });

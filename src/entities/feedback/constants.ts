@@ -1,5 +1,5 @@
 export const FEEDBACK_HEADER = {
-    tableTitle: 'Результаты',
+    tableTitle: 'Обратная связь',
     feedbackId: '№ чата',
     vacancyId: '№ вакансии',
     vacancyTitle: 'Вакансия',
