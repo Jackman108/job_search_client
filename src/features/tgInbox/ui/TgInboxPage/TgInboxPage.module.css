@@ -53,6 +53,11 @@
     font-weight: 600;
 }
 
+.contacts {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+}
+
 .link {
     font-size: 0.9rem;
     color: #2a4a3a;

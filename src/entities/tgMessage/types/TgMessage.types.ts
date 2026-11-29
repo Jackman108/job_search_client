@@ -11,5 +11,8 @@ export type TgInboxMessage = {
     primaryUrl: string | null;
     targetSite: TgBoardSite | string | null;
     urls: string[];
+    contactEmail?: string | null;
+    contactPhone?: string | null;
+    postedAt?: string | null;
     ingestedAt: string;
 };
