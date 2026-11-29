@@ -50,7 +50,8 @@ export const boardSites: BoardSiteConfig[] = [
         feedbackRefreshPath: '/jsjob/feedback/refresh',
         jobKinds: ['jsjobSerp', 'jsjobApply', 'jsjobFeedbackRefresh'],
         openLinkLabel: 'Открыть JS Job',
-        formHint: 'Live: поиск по каналу jsjobru; отклик — открытие внешней ссылки (на jsjob.ru нет кабинета кандидата как у HH).',
+        formHint:
+            'Live: поиск по каналу jsjobru; отклик — открытие внешней ссылки (на jsjob.ru нет кабинета кандидата как у HH).',
     },
     {
         id: 'telegram',
