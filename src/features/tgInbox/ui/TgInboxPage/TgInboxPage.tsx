@@ -46,10 +46,10 @@ const TgInboxPage: FC = () => {
     return (
         <section className={styles.page}>
             <header className={styles.header}>
-                <h1>Telegram</h1>
+                <h1>Telegram · вакансии</h1>
                 <p className={styles.hint}>
-                    Ingest → inbox. Apply: HH / SuperJob / Avito / JS Job (P2). HH нужен сохранённый логин; SuperJob —
-                    SUPERJOB_TOKEN+RESUME_ID; Avito — AVITO_APPLY_MODE=open; JS Job — тест-харнесс.
+                    Отдельный контур: открытые каналы → таблица tg_message (7 дней, email/телефон). Другие площадки —
+                    свои кнопки слева и свои таблицы, сюда не смешиваем.
                 </p>
                 <div className={styles.actions}>
                     <Button variant="primary" onClick={() => void onIngest()} disabled={busy}>
@@ -87,7 +87,9 @@ const TgInboxPage: FC = () => {
             {loading && <p className={styles.empty}>Загрузка…</p>}
             {error && <p className={styles.error}>{error}</p>}
             {!loading && !error && items.length === 0 && (
-                <p className={styles.empty}>Пока пусто — запустите ingest (нужен TG_BOT_TOKEN на backend).</p>
+                <p className={styles.empty}>
+                    Пока пусто — ingest открытых каналов (форма Telegram слева) или кнопка ниже.
+                </p>
             )}
             <ul className={styles.list}>
                 {items.map((row) => {
