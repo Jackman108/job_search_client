@@ -7,39 +7,7 @@ import { humanizeHhError } from '@shared/utils/hhHumanError.utils';
 import { pollHhJobUntilSettled } from '@shared/utils/pollHhJob';
 import useCaptchaAttention from './useCaptchaAttention';
 import useCaptchaImageUrl from './useCaptchaImageUrl';
-
-const isAbortError = (error: unknown) =>
-    (error instanceof DOMException && error.name === 'AbortError') ||
-    (error instanceof Error && error.name === 'AbortError');
-
-function completionFromResult(result: HhJobStatusResponse): HhJobCompletion | null {
-    if (result.kind !== 'sendFeedback') return null;
-    // Show stats modal for done and for error/cancelled when we already have SERP numbers
-    // (mid-apply abort used to skip the modal — users never saw «Найдено»).
-    if (result.status !== 'done' && result.status !== 'error' && result.status !== 'cancelled') {
-        return null;
-    }
-    const success = result.summary?.success ?? 0;
-    const skipped = result.summary?.skipped ?? 0;
-    const failed = result.summary?.failed ?? 0;
-    const found = result.summary?.foundListed ?? result.summary?.found;
-    if (result.status !== 'done' && !(typeof found === 'number' && found > 0) && success + skipped + failed === 0) {
-        return null;
-    }
-    return {
-        found: result.summary?.found,
-        foundListed: result.summary?.foundListed,
-        applyablePage1: result.summary?.applyablePage1,
-        alreadyInDb: result.summary?.alreadyInDb,
-        success,
-        skipped,
-        failed,
-        pages: result.summary?.pages,
-        endReason: result.summary?.endReason ?? (result.status === 'done' ? undefined : 'aborted'),
-        lastEvent: result.lastEvent,
-        failReasons: result.summary?.failReasons,
-    };
-}
+import { completionFromResult, isAbortError } from './hhJobRunner.utils';
 
 /**
  * App-level HH job lifecycle: persists jobId, resumes poll after panel close / remount.
@@ -222,17 +190,44 @@ const useHhJobRunner = () => {
         setTableRevision(new Date().toISOString());
     }, [activeJob?.jobId, request]);
 
-    const stopJob = useCallback(async () => {
-        abortPolling();
-        try {
-            await request('post', '/stop', {});
-        } catch (error) {
-            console.error('Stop error:', error);
-        } finally {
-            clearJob();
-            setCompletion(null);
-        }
-    }, [abortPolling, clearJob, request]);
+    const stopJob = useCallback(
+        async (kinds?: HhJobKind[]) => {
+            const watched = activeJob;
+            abortPolling();
+            try {
+                await request('post', '/stop', kinds?.length ? { kinds } : {});
+            } catch (error) {
+                console.error('Stop error:', error);
+            }
+
+            // Apply-only stop: keep UI on a still-running refresh if one exists.
+            if (kinds?.length === 1 && kinds[0] === 'sendFeedback') {
+                try {
+                    const listed = (await request('get', '/jobs?limit=20')) as Array<{
+                        id: string;
+                        kind: HhJobKind;
+                        status: HhJobStatus;
+                    }>;
+                    const refresh = listed?.find(
+                        (j) => j.kind === 'getFeedback' && (j.status === 'running' || j.status === 'queued'),
+                    );
+                    if (refresh) {
+                        setCompletion(null);
+                        void watchJob(refresh.id, 'getFeedback');
+                        return;
+                    }
+                } catch {
+                    /* fall through to clear */
+                }
+            }
+
+            if (!kinds?.length || (watched && kinds.includes(watched.kind))) {
+                clearJob();
+                setCompletion(null);
+            }
+        },
+        [abortPolling, activeJob, clearJob, request, watchJob],
+    );
 
     useEffect(() => {
         if (!token) return;
