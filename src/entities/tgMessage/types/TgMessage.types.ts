@@ -1,3 +1,5 @@
+export type TgBoardSite = 'hh' | 'superjob' | 'avito' | 'jsjob';
+
 export type TgInboxMessage = {
     id: string;
     sourceId: number;
@@ -6,6 +8,8 @@ export type TgInboxMessage = {
     title: string | null;
     company: string | null;
     hhVacancyUrl: string | null;
+    primaryUrl: string | null;
+    targetSite: TgBoardSite | string | null;
     urls: string[];
     ingestedAt: string;
 };

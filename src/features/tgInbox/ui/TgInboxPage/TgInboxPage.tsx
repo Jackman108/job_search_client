@@ -4,8 +4,17 @@ import useTgApplyJob from '../../hooks/useTgApplyJob';
 import useTgInbox from '../../hooks/useTgInbox';
 import useTgIngestJob from '../../hooks/useTgIngestJob';
 import useTgRefreshFeedback from '../../hooks/useTgRefreshFeedback';
+import TgBoardBadge from '../TgBoardBadge/TgBoardBadge';
 import TgSourceBadge from '../TgSourceBadge/TgSourceBadge';
 import styles from './TgInboxPage.module.css';
+
+const openLabel = (site: string | null | undefined) => {
+    if (site === 'superjob') return 'Открыть SuperJob';
+    if (site === 'avito') return 'Открыть Avito';
+    if (site === 'jsjob') return 'Открыть JS Job';
+    if (site === 'hh') return 'Открыть на HH';
+    return 'Открыть';
+};
 
 const TgInboxPage: FC = () => {
     const { items, loading, error, reload } = useTgInbox();
@@ -39,8 +48,8 @@ const TgInboxPage: FC = () => {
             <header className={styles.header}>
                 <h1>Telegram</h1>
                 <p className={styles.hint}>
-                    Ingest каналов → inbox. Apply по HH-ссылке ставит job как на вкладке вакансий (нужны сохранённые
-                    HH-логин и текст отклика). Отклики обновляются через тот же HH getFeedback.
+                    Ingest → inbox. Apply: HH / SuperJob / Avito / JS Job (P2). HH нужен сохранённый логин; SuperJob —
+                    SUPERJOB_TOKEN+RESUME_ID; Avito — AVITO_APPLY_MODE=open; JS Job — тест-харнесс.
                 </p>
                 <div className={styles.actions}>
                     <Button variant="primary" onClick={() => void onIngest()} disabled={busy}>
@@ -81,22 +90,28 @@ const TgInboxPage: FC = () => {
                 <p className={styles.empty}>Пока пусто — запустите ingest (нужен TG_BOT_TOKEN на backend).</p>
             )}
             <ul className={styles.list}>
-                {items.map((row) => (
-                    <li key={row.id} className={styles.item}>
-                        <div className={styles.rowTop}>
-                            <TgSourceBadge channel={row.channelUsername} />
-                            <span className={styles.meta}>{new Date(row.ingestedAt).toLocaleString()}</span>
-                        </div>
-                        <h2 className={styles.title}>
-                            {row.company ? `${row.company} — ` : ''}
-                            {row.title || `msg ${row.messageId}`}
-                        </h2>
-                        <div className={styles.actions}>
-                            {row.hhVacancyUrl ? (
-                                <>
-                                    <a className={styles.link} href={row.hhVacancyUrl} target="_blank" rel="noreferrer">
-                                        Открыть на HH
+                {items.map((row) => {
+                    const site = row.targetSite || (row.hhVacancyUrl ? 'hh' : null);
+                    const href = row.primaryUrl || row.hhVacancyUrl || row.urls[0] || null;
+                    const canApply = Boolean(site && (href || site === 'jsjob'));
+                    return (
+                        <li key={row.id} className={styles.item}>
+                            <div className={styles.rowTop}>
+                                <TgSourceBadge channel={row.channelUsername} />
+                                <TgBoardBadge site={site} />
+                                <span className={styles.meta}>{new Date(row.ingestedAt).toLocaleString()}</span>
+                            </div>
+                            <h2 className={styles.title}>
+                                {row.company ? `${row.company} — ` : ''}
+                                {row.title || `msg ${row.messageId}`}
+                            </h2>
+                            <div className={styles.actions}>
+                                {href ? (
+                                    <a className={styles.link} href={href} target="_blank" rel="noreferrer">
+                                        {openLabel(site)}
                                     </a>
+                                ) : null}
+                                {canApply ? (
                                     <Button
                                         variant="primary"
                                         disabled={busy}
@@ -104,20 +119,21 @@ const TgInboxPage: FC = () => {
                                             void applyFromMessage({
                                                 tgMessageId: row.id,
                                                 hhVacancyUrl: row.hhVacancyUrl,
+                                                vacancyUrl: row.primaryUrl || row.hhVacancyUrl,
                                             })
                                         }
                                     >
                                         {applyBusy ? 'Apply…' : 'Откликнуться'}
                                     </Button>
-                                </>
-                            ) : row.urls[0] ? (
-                                <a className={styles.link} href={row.urls[0]} target="_blank" rel="noreferrer">
-                                    Ссылка
-                                </a>
-                            ) : null}
-                        </div>
-                    </li>
-                ))}
+                                ) : row.urls[0] ? (
+                                    <a className={styles.link} href={row.urls[0]} target="_blank" rel="noreferrer">
+                                        Ссылка
+                                    </a>
+                                ) : null}
+                            </div>
+                        </li>
+                    );
+                })}
             </ul>
         </section>
     );

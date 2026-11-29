@@ -15,7 +15,7 @@ const useTgApplyJob = () => {
     const [error, setError] = useState<string | null>(null);
 
     const applyFromMessage = useCallback(
-        async (opts: { tgMessageId: string; hhVacancyUrl?: string | null }) => {
+        async (opts: { tgMessageId: string; hhVacancyUrl?: string | null; vacancyUrl?: string | null }) => {
             if (!token) return;
             setBusy(true);
             setError(null);
@@ -25,6 +25,7 @@ const useTgApplyJob = () => {
                 const res = (await request('post', '/tg/apply', {
                     tgMessageId: opts.tgMessageId,
                     hhVacancyUrl: opts.hhVacancyUrl || undefined,
+                    vacancyUrl: opts.vacancyUrl || undefined,
                 })) as Queued;
                 const id = res?.jobId;
                 if (!id) throw new Error('No jobId from /tg/apply');
