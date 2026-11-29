@@ -1,0 +1,24 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 720px;
+    padding: 16px 12px 32px;
+}
+
+.page h1 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.hint {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+.empty {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}

@@ -3,11 +3,15 @@
         "title": "EMPLOYMENT"
     },
     "nav": {
-        "vacancies": "Vacancies",
-        "feedback": "Feedback",
+        "vacancies": "HH · vacancies",
+        "feedback": "HH · feedback",
+        "sjVacancies": "SuperJob",
+        "avitoVacancies": "Avito",
+        "jsjobVacancies": "JS Job",
         "resume": "Resume",
         "learning": "Learning",
         "tg": "Telegram",
+        "tgFeedback": "TG · feedback",
         "tgInbox": "Telegram",
         "payments": "Payments",
         "subscriptions": "Subscriptions",

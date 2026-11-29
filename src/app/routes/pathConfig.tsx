@@ -15,6 +15,20 @@ const PaymentSuccess = lazy(() => import('@ui').then((module) => ({ default: mod
 const PaymentError = lazy(() => import('@ui').then((module) => ({ default: module.PaymentError })));
 const ServerError = lazy(() => import('@ui').then((module) => ({ default: module.ServerError })));
 
+const SuperJobVacanciesPage = lazy(() =>
+    import('@features/boardShell').then((m) => ({ default: m.SuperJobVacanciesPage })),
+);
+const SuperJobFeedbackPage = lazy(() =>
+    import('@features/boardShell').then((m) => ({ default: m.SuperJobFeedbackPage })),
+);
+const AvitoVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoVacanciesPage })));
+const AvitoFeedbackPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoFeedbackPage })));
+const JsJobVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.JsJobVacanciesPage })));
+const JsJobFeedbackPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.JsJobFeedbackPage })));
+const TelegramFeedbackPage = lazy(() =>
+    import('@features/boardShell').then((m) => ({ default: m.TelegramFeedbackPage })),
+);
+
 export interface AppRouteConfig {
     path: string;
     element: React.ReactElement;
@@ -24,10 +38,17 @@ export interface AppRouteConfig {
 export const routes: AppRouteConfig[] = [
     { path: '/', element: <VacanciesTable />, access: 'auth' },
     { path: '/feedback', element: <FeedbackTable />, access: 'auth' },
-    { path: '/resume', element: <ResumeSection />, access: 'auth' },
-    { path: '/learning', element: <LearningPage />, access: 'auth' },
+    { path: '/sj', element: <SuperJobVacanciesPage />, access: 'auth' },
+    { path: '/sj/feedback', element: <SuperJobFeedbackPage />, access: 'auth' },
+    { path: '/avito', element: <AvitoVacanciesPage />, access: 'auth' },
+    { path: '/avito/feedback', element: <AvitoFeedbackPage />, access: 'auth' },
+    { path: '/jsjob', element: <JsJobVacanciesPage />, access: 'auth' },
+    { path: '/jsjob/feedback', element: <JsJobFeedbackPage />, access: 'auth' },
     { path: '/tg', element: <TgInboxPage />, access: 'auth' },
     { path: '/tg-inbox', element: <TgInboxPage />, access: 'auth' },
+    { path: '/tg/feedback', element: <TelegramFeedbackPage />, access: 'auth' },
+    { path: '/resume', element: <ResumeSection />, access: 'auth' },
+    { path: '/learning', element: <LearningPage />, access: 'auth' },
     { path: '/payments', element: <PaymentTable />, access: 'admin' },
     { path: '/subscriptions', element: <SubscriptionTable />, access: 'admin' },
     { path: '/payment/success', element: <PaymentSuccess />, access: 'public' },

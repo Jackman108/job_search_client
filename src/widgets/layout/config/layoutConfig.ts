@@ -1,6 +1,7 @@
 import { ButtonConfig } from '@type';
 import ResumeButton from '@features/resume/ui/ResumeButton/ResumeButton';
 import SearchForm from '@features/vacancies/ui/SearchForm/SearchForm';
+import { AvitoApplyForm, JsJobApplyForm, SuperJobApplyForm, TelegramApplyForm } from '@features/boardShell';
 import SubscriptionPanel from '../../subscription/ui/SubscriptionPanel';
 import ProfilePanel from '../../profile/ui/ProfilePanel';
 import { NotificationsPanel } from '@features/notifications';
@@ -8,13 +9,42 @@ import { NotificationsPanel } from '@features/notifications';
 export const layoutConfig: ButtonConfig<any>[] = [
     {
         icon: '/icons/run.svg',
-        tooltipText: 'Отправка заявок',
+        tooltipText: 'HH · отправка заявок',
         Component: SearchForm,
         position: 'left',
         requiresAuth: true,
-        // Apply + refresh both live in SearchForm toggles — badge/spinner on this tab only.
         jobKind: 'sendFeedback',
         jobKinds: ['sendFeedback', 'getFeedback'],
+    },
+    {
+        icon: '/icons/board-superjob.svg',
+        tooltipText: 'SuperJob · отклики',
+        Component: SuperJobApplyForm,
+        position: 'left',
+        requiresAuth: true,
+    },
+    {
+        icon: '/icons/board-avito.svg',
+        tooltipText: 'Avito · отклики',
+        Component: AvitoApplyForm,
+        position: 'left',
+        requiresAuth: true,
+    },
+    {
+        icon: '/icons/board-jsjob.svg',
+        tooltipText: 'JS Job · отклики',
+        Component: JsJobApplyForm,
+        position: 'left',
+        requiresAuth: true,
+    },
+    {
+        icon: '/icons/board-telegram.svg',
+        tooltipText: 'Telegram · каналы',
+        Component: TelegramApplyForm,
+        position: 'left',
+        requiresAuth: true,
+        jobKind: 'tgIngest',
+        jobKinds: ['tgIngest', 'tgSiteApply'],
     },
     {
         icon: '/icons/profile.svg',
