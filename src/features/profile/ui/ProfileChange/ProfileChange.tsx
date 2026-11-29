@@ -10,6 +10,7 @@ const ProfileChange: React.FC<UserChangeProps> = ({
     editProfile,
     avatarPreview,
     handleInputChange,
+    handleBoardFlagChange,
     handleAvatarChange,
 }) => {
     const { t } = useTranslation('profile');
@@ -43,6 +44,25 @@ const ProfileChange: React.FC<UserChangeProps> = ({
                 type="text"
                 placeholder=""
             />
+            <fieldset className={styles.boardFlags}>
+                <legend>{t('row.boardFlags', { defaultValue: 'Площадки' })}</legend>
+                <label className={styles.flagRow}>
+                    <input
+                        type="checkbox"
+                        checked={editProfile.board_flags?.hh !== false}
+                        onChange={(e) => handleBoardFlagChange('hh', e.target.checked)}
+                    />
+                    HeadHunter
+                </label>
+                <label className={styles.flagRow}>
+                    <input
+                        type="checkbox"
+                        checked={editProfile.board_flags?.jsjob === true}
+                        onChange={(e) => handleBoardFlagChange('jsjob', e.target.checked)}
+                    />
+                    JS Job
+                </label>
+            </fieldset>
             <div className={styles.avatarContainer}>
                 <ImageUploader onChange={handleAvatarChange} />
                 {avatarPreview && <ImagePreview src={avatarPreview} />}

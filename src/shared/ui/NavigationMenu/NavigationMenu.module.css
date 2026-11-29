@@ -39,6 +39,19 @@
     gap: 0.2rem;
 }
 
+.stacks {
+    display: flex;
+    align-items: stretch;
+    gap: 0.35rem;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+}
+
 .navLink {
     position: relative;
     color: color-mix(in srgb, #fff 78%, var(--mh-gold-light));
@@ -53,6 +66,13 @@
         color 0.2s ease,
         background 0.2s ease,
         transform 0.2s ease;
+}
+
+.navLinkCompact {
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.15;
+    padding: 0.18rem 0.55rem;
 }
 
 .navLink::after {
@@ -135,10 +155,26 @@
         gap: 0.25rem;
     }
 
+    .stacks {
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .stack {
+        gap: 0.15rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--mh-gold) 18%, transparent);
+    }
+
     .navLink {
         padding: 0.7rem 0.85rem;
         font-size: 0.95rem;
         text-align: left;
+    }
+
+    .navLinkCompact {
+        font-size: 0.9rem;
+        padding: 0.55rem 0.85rem;
     }
 
     .navLink::after {

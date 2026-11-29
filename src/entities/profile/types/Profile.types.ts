@@ -7,6 +7,11 @@ export type ProfileRank = {
     nextSuccessfulResponses: number | null;
 };
 
+export type ProfileBoardFlags = {
+    hh: boolean;
+    jsjob: boolean;
+};
+
 export interface UserProfile {
     id: number;
     first_name: string;
@@ -18,5 +23,6 @@ export interface UserProfile {
     current_status: string;
     user_id: string | number;
     updated_at: string | Date;
+    board_flags?: ProfileBoardFlags;
     rank?: ProfileRank;
 }
