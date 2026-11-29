@@ -1,7 +1,7 @@
 import './App.css';
 import { AppProviders } from '@app/providers';
 import { AppRoutes } from '../routes/AppRoutes';
-import { Header, Layout } from '@widgets';
+import { Footer, Header, Layout } from '@widgets';
 import { ErrorBoundary } from '@ui';
 
 function App() {
@@ -15,6 +15,7 @@ function App() {
                             <AppRoutes />
                         </Layout>
                     </main>
+                    <Footer />
                 </ErrorBoundary>
             </AppProviders>
         </div>

@@ -1,0 +1,25 @@
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0.85rem 0 0.65rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--mh-text, inherit);
+    text-align: left;
+}
+
+.consent input {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.consent a {
+    font-weight: 650;
+}
+
+.err {
+    margin: 0 0 0.65rem;
+    color: #b42318;
+    font-size: 0.88rem;
+}

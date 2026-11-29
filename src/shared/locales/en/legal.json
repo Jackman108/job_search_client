@@ -1,0 +1,17 @@
+{
+    "nav": {
+        "privacy": "Privacy policy",
+        "consent": "Consent",
+        "hhConsent": "HH consent",
+        "terms": "Terms"
+    },
+    "footer": {
+        "mark": "Market Hunter · BY",
+        "navLabel": "Legal",
+        "draftNote": "0.1-draft copy — lawyer review required before production (BY 99-Z)."
+    },
+    "signup": {
+        "privacy": "I agree to personal data processing and the offer terms",
+        "required": "Consent to personal data processing and the offer is required"
+    }
+}
