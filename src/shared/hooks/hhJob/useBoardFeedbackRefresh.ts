@@ -5,6 +5,7 @@ import { pollHhJobUntilSettled } from '@shared/utils/pollHhJob';
 
 type Queued = { jobId: string };
 
+/** Queue site feedback refresh job and reload when settled. */
 const useBoardFeedbackRefresh = (refreshPath: string | undefined, onDone?: () => void | Promise<void>) => {
     const { request } = useDataApi();
     const { token } = useAuth();

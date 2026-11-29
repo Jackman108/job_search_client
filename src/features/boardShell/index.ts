@@ -8,4 +8,3 @@ export {
     TelegramApplyForm,
     TelegramFeedbackPage,
 } from './ui/boardSitePages';
-export { default as useBoardFeedbackRefresh } from './hooks/useBoardFeedbackRefresh';

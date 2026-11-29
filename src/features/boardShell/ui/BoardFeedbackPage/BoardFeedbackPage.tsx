@@ -2,8 +2,8 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@ui';
 import type { BoardSiteConfig } from '@entities/boardSite';
+import { useBoardFeedbackRefresh } from '@hooks';
 import useBoardFeedback from '../../hooks/useBoardFeedback';
-import useBoardFeedbackRefresh from '../../hooks/useBoardFeedbackRefresh';
 import styles from './BoardFeedbackPage.module.css';
 
 type Props = { site: BoardSiteConfig };

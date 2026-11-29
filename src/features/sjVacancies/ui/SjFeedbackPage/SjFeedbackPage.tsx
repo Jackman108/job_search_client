@@ -1,8 +1,8 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@ui';
+import { useBoardFeedbackRefresh } from '@hooks';
 import useSjFeedback from '../../hooks/useSjFeedback';
-import { useBoardFeedbackRefresh } from '@features/boardShell';
 import styles from './SjFeedbackPage.module.css';
 
 const SjFeedbackPage: FC = () => {
