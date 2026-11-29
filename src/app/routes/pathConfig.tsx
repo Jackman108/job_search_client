@@ -15,12 +15,8 @@ const PaymentSuccess = lazy(() => import('@ui').then((module) => ({ default: mod
 const PaymentError = lazy(() => import('@ui').then((module) => ({ default: module.PaymentError })));
 const ServerError = lazy(() => import('@ui').then((module) => ({ default: module.ServerError })));
 
-const SuperJobVacanciesPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.SuperJobVacanciesPage })),
-);
-const SuperJobFeedbackPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.SuperJobFeedbackPage })),
-);
+const SuperJobVacanciesPage = lazy(() => import('@features/sjVacancies').then((m) => ({ default: m.SjVacanciesPage })));
+const SuperJobFeedbackPage = lazy(() => import('@features/sjVacancies').then((m) => ({ default: m.SjFeedbackPage })));
 const AvitoVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoVacanciesPage })));
 const AvitoFeedbackPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoFeedbackPage })));
 const JsJobVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.JsJobVacanciesPage })));

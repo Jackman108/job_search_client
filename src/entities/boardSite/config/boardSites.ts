@@ -9,7 +9,7 @@ export const boardSites: BoardSiteConfig[] = [
         feedbackPath: '/sj/feedback',
         navVacanciesKey: 'nav.sjVacancies',
         navFeedbackKey: 'nav.sjFeedback',
-        emptyHint: 'Вакансии SuperJob появятся после SERP/API (своя таблица sj_vacancies).',
+        emptyHint: 'Таблица sj_vacancies готова; SERP/apply — OPEN-WORK #21 (sj-jobs).',
     },
     {
         id: 'avito',

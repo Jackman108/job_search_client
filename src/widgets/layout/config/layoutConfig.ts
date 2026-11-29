@@ -44,7 +44,7 @@ export const layoutConfig: ButtonConfig<any>[] = [
         position: 'left',
         requiresAuth: true,
         jobKind: 'tgIngest',
-        jobKinds: ['tgIngest', 'tgSiteApply'],
+        jobKinds: ['tgIngest'],
     },
     {
         icon: '/icons/profile.svg',
