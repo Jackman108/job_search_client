@@ -1,6 +1,7 @@
 export type HhJobStatus = 'queued' | 'running' | 'done' | 'error' | 'cancelled';
 
-export type HhJobKind = 'sendFeedback' | 'getFeedback' | 'syncResume' | 'tgIngest' | 'tgSiteApply';
+export type HhJobKind =
+    'sendFeedback' | 'getFeedback' | 'syncResume' | 'tgIngest' | 'tgSiteApply' | 'sjSerp' | 'sjApply';
 
 /** POST /start|/refresh always returns 202 queue mode (detached hh-worker). */
 export interface HhQueueResponse {
