@@ -1,22 +1,25 @@
 .sectionContainer {
-    background-color: #d5d5d5;
-    padding: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: var(--mh-surface);
+    color: var(--mh-text);
+    padding: 1.15rem;
+    box-shadow: 0 8px 24px color-mix(in srgb, #000 14%, transparent);
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
     max-width: 400px;
     height: 100%;
     margin: 0 auto;
-    font-family: 'Arial', sans-serif;
+    font-family: var(--mh-font-ui);
 }
 
 .tabContainer {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    margin-bottom: 1.15rem;
 }
 
 .error {
-    color: red;
-    font-size: 14px;
-    margin-top: 15px;
-    text-align: center;
+    color: var(--mh-danger);
+    font-size: 0.875rem;
+    margin-top: 0.85rem;
+    text-align: left;
 }

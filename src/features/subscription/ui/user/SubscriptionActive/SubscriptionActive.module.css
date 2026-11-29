@@ -1,36 +1,37 @@
 .cardContainer {
     display: flex;
-    justify-content: center;
-    padding: 100px 20px;
+    justify-content: flex-start;
+    padding: 0.5rem 0 1rem;
 }
 
 .card {
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
+    border-radius: var(--mh-radius-md);
+    box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
+    padding: 1.15rem;
     transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-    border: 4px solid transparent;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    border: 1px solid var(--mh-border);
     max-width: 400px;
     width: 100%;
     position: relative;
     overflow: hidden;
+    background: var(--mh-surface);
+    color: var(--mh-text);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px color-mix(in srgb, #000 22%, transparent);
 }
 
 .cardHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    gap: 20px;
-    padding-bottom: 15px;
+    margin-bottom: 0.85rem;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
     position: relative;
 }
 
@@ -40,40 +41,46 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, white, #275795);
+    height: 1px;
+    background: linear-gradient(90deg, var(--mh-gold), transparent);
 }
 
 .cardHeader h2 {
     margin: 0;
-    font-size: 1.5rem;
-    color: white;
+    font-family: var(--mh-font-display);
+    font-size: 1.25rem;
+    color: var(--mh-text);
 }
 
 .status {
-    padding: 5px 10px;
-    border-radius: 12px;
-    font-size: 0.875rem;
-    font-weight: bold;
-    background-color: white;
-    color: var(--gold-dark);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background-color: color-mix(in srgb, var(--mh-gold) 18%, var(--mh-surface));
+    color: var(--mh-gold-light);
+    border: 1px solid color-mix(in srgb, var(--mh-gold) 35%, transparent);
 }
 
 .cardBody {
-    margin-bottom: 15px;
-    padding-top: 15px;
+    margin-bottom: 0.85rem;
+    padding-top: 0.35rem;
 }
 
 .cardBody p {
     display: flex;
     justify-content: space-between;
-    margin: 10px 0;
-    font-size: 1.2rem;
-    color: white;
+    margin: 0.55rem 0;
+    font-size: 0.95rem;
+    color: var(--mh-text-muted);
+    gap: 0.75rem;
 }
 
 .actions {
     display: flex;
-    gap: 10px;
-    justify-content: center;
+    gap: 0.65rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
 }

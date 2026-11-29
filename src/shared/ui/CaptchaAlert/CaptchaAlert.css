@@ -3,25 +3,36 @@
     top: 0;
     left: 0;
     right: 0;
-    background-color: red;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    z-index: 1000;
+    background-color: color-mix(in srgb, var(--mh-danger) 88%, #000);
+    color: #fff;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    text-align: left;
+    z-index: 1300;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    font-size: 16px;
-    font-weight: bold;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-bottom: 1px solid color-mix(in srgb, #fff 18%, transparent);
 }
 
 .captcha-alert-close-button {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 50%;
+    right: 0.65rem;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
     background: transparent;
-    border: none;
-    color: white;
-    font-size: 20px;
+    border: 1px solid color-mix(in srgb, #fff 25%, transparent);
+    border-radius: var(--mh-radius-sm);
+    color: #fff;
+    font-size: 1.25rem;
     cursor: pointer;
+}
+
+.captcha-alert-close-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }

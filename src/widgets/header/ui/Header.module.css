@@ -84,8 +84,10 @@
 
 .menuBtn {
     display: none;
-    width: 2.35rem;
-    height: 2.35rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding: 0;
     border: 1px solid color-mix(in srgb, #fff 18%, transparent);
     border-radius: 0.5rem;
