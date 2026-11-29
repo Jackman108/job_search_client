@@ -12,7 +12,7 @@ import JobHistoryList from './JobHistoryList';
 import HhJobLiveBanner from './HhJobLiveBanner';
 import { HhConsentField } from './HhConsentField';
 import { readLastApplySnapshot } from '@shared/utils/lastApplySnapshot.utils';
-import { useHhConsent } from '@features/auth/hooks/useHhConsent';
+import { useHhConsent } from '@shared/hooks/useHhConsent';
 
 const SearchForm: FC<PanelProps> = ({ onClose }) => {
     const { t } = useTranslation(['auth', 'search', 'legal']);
