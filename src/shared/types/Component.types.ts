@@ -1,5 +1,6 @@
 import { ButtonHTMLAttributes, ChangeEvent, FC } from 'react';
 import type { HhJobKind } from './HhJob.types';
+import type { OptionalFeature } from '../config/features';
 
 export interface ButtonConfig<T> {
     icon: string;
@@ -12,6 +13,8 @@ export interface ButtonConfig<T> {
     jobKind?: HhJobKind;
     /** Extra kinds that also drive this button’s spinner/badge (e.g. refresh lives in SearchForm). */
     jobKinds?: HhJobKind[];
+    /** Product feature flag (`GET /config`); omit = core, always on. */
+    feature?: OptionalFeature;
 }
 
 export type SidebarJobBadge = 'apply' | 'refresh' | 'captcha' | 'sync';

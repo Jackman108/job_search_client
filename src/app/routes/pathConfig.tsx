@@ -1,5 +1,6 @@
 import React, { lazy } from 'react';
 import type { AccessLevel } from '@utils';
+import type { OptionalFeature } from '@shared/config/features';
 
 const VacanciesTable = lazy(() => import('@features/vacancies/ui/VacanciesTable/VacanciesTable'));
 const FeedbackTable = lazy(() => import('@features/feedback/ui/FeedbackTable/FeedbackTable'));
@@ -30,27 +31,29 @@ export interface AppRouteConfig {
     path: string;
     element: React.ReactElement;
     access: AccessLevel;
+    /** Product feature flag (`GET /config`); omit = core, always on. */
+    feature?: OptionalFeature;
 }
 
 export const routes: AppRouteConfig[] = [
     { path: '/', element: <VacanciesTable />, access: 'auth' },
     { path: '/feedback', element: <FeedbackTable />, access: 'auth' },
-    { path: '/sj', element: <SuperJobVacanciesPage />, access: 'auth' },
-    { path: '/sj/feedback', element: <SuperJobFeedbackPage />, access: 'auth' },
-    { path: '/avito', element: <AvitoVacanciesPage />, access: 'auth' },
-    { path: '/avito/feedback', element: <AvitoFeedbackPage />, access: 'auth' },
-    { path: '/jsjob', element: <JsJobVacanciesPage />, access: 'auth' },
-    { path: '/jsjob/feedback', element: <JsJobFeedbackPage />, access: 'auth' },
-    { path: '/tg', element: <TgInboxPage />, access: 'auth' },
-    { path: '/tg-inbox', element: <TgInboxPage />, access: 'auth' },
-    { path: '/tg/outreach', element: <TgOutreachPage />, access: 'auth' },
-    { path: '/tg/feedback', element: <TelegramFeedbackPage />, access: 'auth' },
+    { path: '/sj', element: <SuperJobVacanciesPage />, access: 'auth', feature: 'superjob' },
+    { path: '/sj/feedback', element: <SuperJobFeedbackPage />, access: 'auth', feature: 'superjob' },
+    { path: '/avito', element: <AvitoVacanciesPage />, access: 'auth', feature: 'avito' },
+    { path: '/avito/feedback', element: <AvitoFeedbackPage />, access: 'auth', feature: 'avito' },
+    { path: '/jsjob', element: <JsJobVacanciesPage />, access: 'auth', feature: 'jsjob' },
+    { path: '/jsjob/feedback', element: <JsJobFeedbackPage />, access: 'auth', feature: 'jsjob' },
+    { path: '/tg', element: <TgInboxPage />, access: 'auth', feature: 'telegram' },
+    { path: '/tg-inbox', element: <TgInboxPage />, access: 'auth', feature: 'telegram' },
+    { path: '/tg/outreach', element: <TgOutreachPage />, access: 'auth', feature: 'tgOutreach' },
+    { path: '/tg/feedback', element: <TelegramFeedbackPage />, access: 'auth', feature: 'telegram' },
     { path: '/resume', element: <ResumeSection />, access: 'auth' },
-    { path: '/learning', element: <LearningPage />, access: 'auth' },
+    { path: '/learning', element: <LearningPage />, access: 'auth', feature: 'learning' },
     { path: '/payments', element: <PaymentTable />, access: 'admin' },
     { path: '/subscriptions', element: <SubscriptionTable />, access: 'admin' },
     { path: '/payment/success', element: <PaymentSuccess />, access: 'public' },
     { path: '/payment/error', element: <PaymentError />, access: 'public' },
-    { path: '/crypto-payments', element: <CryptoPaymentTable />, access: 'admin' },
+    { path: '/crypto-payments', element: <CryptoPaymentTable />, access: 'admin', feature: 'crypto' },
     { path: '/server-error', element: <ServerError />, access: 'public' },
 ];

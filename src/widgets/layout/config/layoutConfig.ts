@@ -25,6 +25,7 @@ export const layoutConfig: ButtonConfig<any>[] = [
         requiresAuth: true,
         jobKind: 'sjSerp',
         jobKinds: ['sjSerp', 'sjApply'],
+        feature: 'superjob',
     },
     {
         icon: '/icons/board-avito.svg',
@@ -34,6 +35,7 @@ export const layoutConfig: ButtonConfig<any>[] = [
         requiresAuth: true,
         jobKind: 'avitoSerp',
         jobKinds: ['avitoSerp', 'avitoApply'],
+        feature: 'avito',
     },
     {
         icon: '/icons/board-jsjob.svg',
@@ -43,6 +45,7 @@ export const layoutConfig: ButtonConfig<any>[] = [
         requiresAuth: true,
         jobKind: 'jsjobSerp',
         jobKinds: ['jsjobSerp', 'jsjobApply'],
+        feature: 'jsjob',
     },
     {
         icon: '/icons/board-telegram.svg',
@@ -52,6 +55,7 @@ export const layoutConfig: ButtonConfig<any>[] = [
         requiresAuth: true,
         jobKind: 'tgIngest',
         jobKinds: ['tgIngest'],
+        feature: 'telegram',
     },
     {
         icon: '/icons/profile.svg',

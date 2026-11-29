@@ -3,6 +3,7 @@ import { Button, ImagePreview, ImageUploader, RenderInput } from '@ui';
 import styles from './ProfileChange.module.css';
 import { useTranslation } from 'react-i18next';
 import { UserChangeProps } from '@features/profile/props/Profile.props';
+import { useFeatureFlags } from '@shared/hooks';
 
 const ProfileChange: React.FC<UserChangeProps> = ({
     onSave,
@@ -14,6 +15,7 @@ const ProfileChange: React.FC<UserChangeProps> = ({
     handleAvatarChange,
 }) => {
     const { t } = useTranslation('profile');
+    const { isEnabled } = useFeatureFlags();
 
     return (
         <div className={styles.editForm}>
@@ -54,14 +56,16 @@ const ProfileChange: React.FC<UserChangeProps> = ({
                     />
                     HeadHunter
                 </label>
-                <label className={styles.flagRow}>
-                    <input
-                        type="checkbox"
-                        checked={editProfile.board_flags?.jsjob === true}
-                        onChange={(e) => handleBoardFlagChange('jsjob', e.target.checked)}
-                    />
-                    JS Job
-                </label>
+                {isEnabled('jsjob') && (
+                    <label className={styles.flagRow}>
+                        <input
+                            type="checkbox"
+                            checked={editProfile.board_flags?.jsjob === true}
+                            onChange={(e) => handleBoardFlagChange('jsjob', e.target.checked)}
+                        />
+                        JS Job
+                    </label>
+                )}
             </fieldset>
             <div className={styles.avatarContainer}>
                 <ImageUploader onChange={handleAvatarChange} />
