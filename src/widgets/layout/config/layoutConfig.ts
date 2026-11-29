@@ -1,7 +1,8 @@
 import { ButtonConfig } from '@type';
 import ResumeButton from '@features/resume/ui/ResumeButton/ResumeButton';
 import SearchForm from '@features/vacancies/ui/SearchForm/SearchForm';
-import { AvitoApplyForm, JsJobApplyForm, SuperJobApplyForm, TelegramApplyForm } from '@features/boardShell';
+import { AvitoApplyForm, JsJobApplyForm, TelegramApplyForm } from '@features/boardShell';
+import { SjApplyForm } from '@features/sjVacancies';
 import SubscriptionPanel from '../../subscription/ui/SubscriptionPanel';
 import ProfilePanel from '../../profile/ui/ProfilePanel';
 import { NotificationsPanel } from '@features/notifications';
@@ -19,9 +20,11 @@ export const layoutConfig: ButtonConfig<any>[] = [
     {
         icon: '/icons/board-superjob.svg',
         tooltipText: 'SuperJob · отклики',
-        Component: SuperJobApplyForm,
+        Component: SjApplyForm,
         position: 'left',
         requiresAuth: true,
+        jobKind: 'sjSerp',
+        jobKinds: ['sjSerp', 'sjApply'],
     },
     {
         icon: '/icons/board-avito.svg',
