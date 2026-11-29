@@ -21,18 +21,10 @@ const SuperJobVacanciesPage = lazy(() =>
 const SuperJobFeedbackPage = lazy(() =>
     import('@features/boardShell').then((m) => ({ default: m.SuperJobFeedbackPage })),
 );
-const AvitoVacanciesPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.AvitoVacanciesPage })),
-);
-const AvitoFeedbackPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.AvitoFeedbackPage })),
-);
-const JsJobVacanciesPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.JsJobVacanciesPage })),
-);
-const JsJobFeedbackPage = lazy(() =>
-    import('@features/boardShell').then((m) => ({ default: m.JsJobFeedbackPage })),
-);
+const AvitoVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoVacanciesPage })));
+const AvitoFeedbackPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.AvitoFeedbackPage })));
+const JsJobVacanciesPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.JsJobVacanciesPage })));
+const JsJobFeedbackPage = lazy(() => import('@features/boardShell').then((m) => ({ default: m.JsJobFeedbackPage })));
 const TelegramFeedbackPage = lazy(() =>
     import('@features/boardShell').then((m) => ({ default: m.TelegramFeedbackPage })),
 );

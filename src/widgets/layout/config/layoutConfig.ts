@@ -1,12 +1,7 @@
 import { ButtonConfig } from '@type';
 import ResumeButton from '@features/resume/ui/ResumeButton/ResumeButton';
 import SearchForm from '@features/vacancies/ui/SearchForm/SearchForm';
-import {
-    AvitoApplyForm,
-    JsJobApplyForm,
-    SuperJobApplyForm,
-    TelegramApplyForm,
-} from '@features/boardShell';
+import { AvitoApplyForm, JsJobApplyForm, SuperJobApplyForm, TelegramApplyForm } from '@features/boardShell';
 import SubscriptionPanel from '../../subscription/ui/SubscriptionPanel';
 import ProfilePanel from '../../profile/ui/ProfilePanel';
 import { NotificationsPanel } from '@features/notifications';
