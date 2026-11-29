@@ -1,8 +1,14 @@
 {
     "header": {
-        "title": "ТРУДОУСТРОЙСТВО"
+        "brand": "Market Hunter",
+        "title": "Кабинет поиска",
+        "openMenu": "Открыть меню",
+        "closeMenu": "Закрыть меню"
     },
     "nav": {
+        "groupBoards": "Площадки",
+        "groupTools": "Кабинет",
+        "groupAdmin": "Админ",
         "vacancies": "HH · вакансии",
         "feedback": "HH · отклики",
         "sjVacancies": "SuperJob",

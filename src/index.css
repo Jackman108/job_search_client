@@ -36,7 +36,7 @@ body {
     scroll-behavior: smooth;
     text-rendering: optimizeSpeed;
     line-height: 1.5;
-    font-family: Inter, sans-serif;
+    font-family: var(--mh-font-ui);
 }
 
 /* Удаляем стандартную стилизацию для всех ul и il, у которых есть атрибут class*/
@@ -86,4 +86,15 @@ select {
     --gold: #9f8329;
     --gold-light: #f4ebcd;
     --gold-dark: #6a581c;
+    --mh-font-ui: 'Figtree', 'Segoe UI', sans-serif;
+    --mh-font-display: 'Syne', 'Figtree', sans-serif;
+    --mh-ink: #162033;
+    --mh-ink-deep: #0e1524;
+    --mh-ink-soft: #8b97b0;
+    --mh-gold: #c4a24a;
+    --mh-gold-light: #ecd9a2;
+    --mh-gold-dark: #7a6428;
+    --mh-rail: #eef1f6;
+    --mh-rail-ink: #1a2336;
+    --mh-header-h: 3.65rem;
 }

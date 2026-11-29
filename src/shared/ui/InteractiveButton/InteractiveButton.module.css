@@ -1,23 +1,45 @@
 .openButton {
     position: relative;
-    background: none;
-    border: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    margin: 5px 0;
+    width: 2.55rem;
+    height: 2.55rem;
+    margin: 0.15rem 0;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.openButton:hover {
+    background: color-mix(in srgb, var(--mh-ink) 7%, transparent);
+    border-color: color-mix(in srgb, var(--mh-ink) 10%, transparent);
+    transform: translateY(-1px);
+}
+
+.openButton:focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 2px;
+}
+
+.openButtonActive {
+    background: color-mix(in srgb, var(--mh-gold) 18%, transparent);
+    border-color: color-mix(in srgb, var(--mh-gold) 40%, transparent);
 }
 
 .badge {
     position: absolute;
-    top: -2px;
+    top: 2px;
     right: 2px;
     min-width: 14px;
     height: 14px;
     padding: 0 3px;
-    border-radius: 7px;
+    border-radius: 0.35rem;
     font-size: 9px;
     font-weight: 700;
     line-height: 14px;
@@ -26,11 +48,11 @@
 }
 
 .badgeApply {
-    background: #167dfc;
+    background: #2f6fed;
 }
 
 .badgeRefresh {
-    background: #c97800;
+    background: #b86b00;
 }
 
 .badgeCaptcha {
@@ -38,55 +60,61 @@
 }
 
 .icon {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
 }
 
 .tooltip {
     position: absolute;
     top: 50%;
-    background-color: #333;
+    background: var(--mh-ink-deep);
     color: #fff;
-    padding: 5px 10px;
-    border-radius: 4px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.4rem;
     white-space: nowrap;
-    font-size: 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     opacity: 0;
     visibility: hidden;
     transition:
-        opacity 0.3s,
-        visibility 0.3s;
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
     z-index: 1000;
+    pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--mh-gold) 30%, transparent);
 }
 
 .tooltipLeft {
-    left: 100%;
-    top: 50%;
-    transform: translateX(10%) translateY(-50%);
+    left: calc(100% + 0.45rem);
+    transform: translateY(-50%) translateX(-4px);
 }
 
 .tooltipRight {
-    right: 100%;
-    top: 50%;
-    transform: translateX(-10%) translateY(-50%);
+    right: calc(100% + 0.45rem);
+    transform: translateY(-50%) translateX(4px);
 }
 
-.openButton:hover .tooltip {
+.openButton:hover .tooltip,
+.openButton:focus-visible .tooltip {
     opacity: 1;
     visibility: visible;
+    transform: translateY(-50%) translateX(0);
 }
 
 .backdrop {
     position: fixed;
-    top: 0;
+    top: var(--mh-header-h);
     width: 100vw;
-    height: 100vh;
-    background-color: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(5px);
+    height: calc(100vh - var(--mh-header-h));
+    background: color-mix(in srgb, var(--mh-ink-deep) 28%, transparent);
+    backdrop-filter: blur(4px);
     z-index: 900;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
     opacity: 0;
     pointer-events: none;
+    border: 0;
 }
 
 .backdropLeft {
@@ -104,26 +132,26 @@
 
 .drawer {
     position: fixed;
-    top: 75px;
-    width: 400px;
-    height: 100vh;
-    background-color: #f9f9f9;
+    top: var(--mh-header-h);
+    width: min(400px, calc(100vw - 3rem));
+    height: calc(100vh - var(--mh-header-h));
+    background: #f7f8fb;
     z-index: 1000;
-    transition: transform 0.3s ease;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.28s ease;
+    border-inline: 1px solid color-mix(in srgb, var(--mh-ink) 10%, transparent);
     pointer-events: none;
+    overflow: auto;
 }
 
 .drawerLeft {
     left: 0;
-    transform: translateX(-100%);
+    transform: translateX(-105%);
 }
 
 .drawerRight {
     right: 0;
-    background-color: white;
-    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-    transform: translateX(100%);
+    background: #fff;
+    transform: translateX(105%);
 }
 
 .drawer.open {
@@ -132,10 +160,10 @@
 }
 
 .spinner {
-    width: 22px;
-    height: 22px;
-    border: 2px solid #c5c5c5;
-    border-top-color: #333;
+    width: 20px;
+    height: 20px;
+    border: 2px solid color-mix(in srgb, var(--mh-ink) 18%, transparent);
+    border-top-color: var(--mh-ink);
     border-radius: 50%;
     animation: mhSpin 0.8s linear infinite;
 }
@@ -151,8 +179,13 @@
         display: none;
     }
 
+    .openButton {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
     .icon {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
     }
 }
