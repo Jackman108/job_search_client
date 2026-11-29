@@ -6,7 +6,7 @@ import useMemoryAccessToken from './useMemoryAccessToken';
 const AuthProvider = ({ children }: AppProvidersProps) => {
     const [token, setToken] = useMemoryAccessToken();
 
-    // Short-lived access (JWT_EXP ~5m): refresh via httpOnly cookie; clear only if refresh fails.
+    // Access JWT_EXP default 24h (persisted); when expired, refresh via httpOnly cookie.
     useExpiredTokenRefresh(token, setToken);
 
     return <AuthContext.Provider value={{ token, setToken }}>{children}</AuthContext.Provider>;
