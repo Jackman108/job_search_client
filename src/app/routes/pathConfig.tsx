@@ -49,7 +49,7 @@ export const routes: AppRouteConfig[] = [
     { path: '/tg/outreach', element: <TgOutreachPage />, access: 'auth', feature: 'tgOutreach' },
     { path: '/tg/feedback', element: <TelegramFeedbackPage />, access: 'auth', feature: 'telegram' },
     { path: '/resume', element: <ResumeSection />, access: 'auth' },
-    { path: '/learning', element: <LearningPage />, access: 'auth', feature: 'learning' },
+    { path: '/learning', element: <LearningPage />, access: 'auth' },
     { path: '/payments', element: <PaymentTable />, access: 'admin' },
     { path: '/subscriptions', element: <SubscriptionTable />, access: 'admin' },
     { path: '/payment/success', element: <PaymentSuccess />, access: 'public' },

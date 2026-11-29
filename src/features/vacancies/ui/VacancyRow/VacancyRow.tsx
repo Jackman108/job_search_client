@@ -5,7 +5,17 @@ import { BUTTON_SYMBOL } from '@config';
 import styles from './VacancyRow.module.css';
 import { VacancyRowProps } from '@features/vacancies/props/Vacancies.props';
 
+const statusClass = (status?: string) => {
+    const s = (status || '').toLowerCase();
+    if (s.includes('приглаш') || s.includes('invite')) return styles.invite;
+    if (s.includes('отказ') || s.includes('reject')) return styles.reject;
+    if (s.includes('не рассмотр') || s.includes('unread') || s.includes('ожид')) return styles.pending;
+    return styles.neutral;
+};
+
 const VacancyRow: FC<VacancyRowProps> = ({ vacancy, feedback, onMouseEnter, onMouseLeave, onDelete }) => {
+    const status = feedback?.response_status;
+
     return (
         <tr className={styles.VacancyRow}>
             <td>{vacancy.id}</td>
@@ -25,7 +35,7 @@ const VacancyRow: FC<VacancyRowProps> = ({ vacancy, feedback, onMouseEnter, onMo
                 <div className={styles.tableDate}>{vacancy.response_date_date}</div>
             </td>
             <td onMouseEnter={(e) => onMouseEnter(e, feedback?.feedback_text || null)} onMouseLeave={onMouseLeave}>
-                {feedback?.response_status}
+                {status ? <span className={`${styles.badge} ${statusClass(status)}`}>{status}</span> : '—'}
             </td>
             <td>
                 <Button variant="close" onClick={() => onDelete(vacancy.id)}>
