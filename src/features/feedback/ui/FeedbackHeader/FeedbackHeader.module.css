@@ -1,5 +1,12 @@
 .FeedbackHeader th {
-    background-color: #f2f2f2;
-    font-weight: bold;
+    background-color: var(--mh-surface-raised);
+    color: var(--mh-text-muted);
+    font-weight: 600;
     cursor: pointer;
+    user-select: none;
+}
+
+.FeedbackHeader th:hover {
+    color: var(--mh-gold-light);
+    background-color: color-mix(in srgb, var(--mh-gold) 10%, var(--mh-surface-raised));
 }

@@ -1,12 +1,19 @@
 .Feedback a {
-    color: #007bff;
+    color: var(--mh-link);
     text-decoration: none;
+    font-weight: 500;
 }
 
 .Feedback a:hover {
-    color: #2675cbfc;
+    color: var(--mh-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 .tableDate {
     width: 8vw;
+    min-width: 5.5rem;
+    color: var(--mh-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }

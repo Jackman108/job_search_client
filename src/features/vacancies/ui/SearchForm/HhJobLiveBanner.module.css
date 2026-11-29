@@ -1,11 +1,11 @@
 .banner {
     margin: 8px 0 12px;
     padding: 8px 10px;
-    border: 1px solid #c5d4e4;
-    border-radius: 4px;
-    background: #f3f7fb;
+    border: 1px solid color-mix(in srgb, var(--mh-gold) 35%, transparent);
+    border-radius: var(--mh-radius-sm);
+    background: color-mix(in srgb, var(--mh-gold) 12%, var(--mh-surface));
     font-size: 12px;
-    color: #1a3348;
+    color: var(--mh-text);
 }
 
 .stage {
@@ -23,11 +23,11 @@
 
 .hint {
     margin: 0;
-    color: #4a5c6a;
+    color: var(--mh-text-muted);
 }
 
 .warn {
     margin: 6px 0 0;
-    color: #8a4b00;
+    color: var(--mh-gold-light);
     font-weight: 600;
 }

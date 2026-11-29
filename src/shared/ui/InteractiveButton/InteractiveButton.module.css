@@ -17,8 +17,8 @@
 }
 
 .openButton:hover {
-    background: color-mix(in srgb, var(--mh-ink) 7%, transparent);
-    border-color: color-mix(in srgb, var(--mh-ink) 10%, transparent);
+    background: color-mix(in srgb, var(--mh-gold) 14%, transparent);
+    border-color: color-mix(in srgb, var(--mh-gold) 28%, transparent);
     transform: translateY(-1px);
 }
 
@@ -135,10 +135,11 @@
     top: var(--mh-header-h);
     width: min(400px, calc(100vw - 3rem));
     height: calc(100vh - var(--mh-header-h));
-    background: #f7f8fb;
+    background: var(--mh-surface);
+    color: var(--mh-text);
     z-index: 1000;
     transition: transform 0.28s ease;
-    border-inline: 1px solid color-mix(in srgb, var(--mh-ink) 10%, transparent);
+    border-inline: 1px solid var(--mh-border-subtle);
     pointer-events: none;
     overflow: auto;
 }
@@ -150,7 +151,7 @@
 
 .drawerRight {
     right: 0;
-    background: #fff;
+    background: var(--mh-surface-raised);
     transform: translateX(105%);
 }
 
@@ -162,8 +163,8 @@
 .spinner {
     width: 20px;
     height: 20px;
-    border: 2px solid color-mix(in srgb, var(--mh-ink) 18%, transparent);
-    border-top-color: var(--mh-ink);
+    border: 2px solid color-mix(in srgb, var(--mh-gold) 25%, transparent);
+    border-top-color: var(--mh-gold);
     border-radius: 50%;
     animation: mhSpin 0.8s linear infinite;
 }

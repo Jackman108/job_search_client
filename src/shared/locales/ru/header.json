@@ -3,7 +3,9 @@
         "brand": "Market Hunter",
         "title": "Кабинет поиска",
         "openMenu": "Открыть меню",
-        "closeMenu": "Закрыть меню"
+        "closeMenu": "Закрыть меню",
+        "themeToLight": "Включить светлую тему",
+        "themeToDark": "Включить тёмную тему"
     },
     "nav": {
         "groupBoards": "Площадки",

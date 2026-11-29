@@ -4,13 +4,11 @@
     box-sizing: border-box;
 }
 
-/* Убираем внутренние отступы */
 ul[class],
 ol[class] {
     padding: 0;
 }
 
-/* Убираем внешние отступы */
 body,
 h1,
 h2,
@@ -28,7 +26,6 @@ dd {
     margin: 0;
 }
 
-/* Выставляем основные настройки по-умолчанию для body */
 html,
 #next,
 body {
@@ -39,29 +36,24 @@ body {
     font-family: var(--mh-font-ui);
 }
 
-/* Удаляем стандартную стилизацию для всех ul и il, у которых есть атрибут class*/
 ul[class],
 ol[class] {
     list-style: none;
 }
 
-/* Элементы a, у которых нет класса, сбрасываем до дефолтных стилей */
 a:not([class]) {
     text-decoration-skip-ink: auto;
 }
 
-/* Упрощаем работу с изображениями */
 img {
     max-width: 100%;
     display: block;
 }
 
-/* Указываем понятную периодичность в потоке данных у article*/
 article > * + * {
     margin-top: 1em;
 }
 
-/* Наследуем шрифты для инпутов и кнопок */
 input,
 button,
 textarea,
@@ -69,7 +61,6 @@ select {
     font: inherit;
 }
 
-/* Удаляем все анимации и переходы для людей, которые предпочитай их не использовать */
 @media (prefers-reduced-motion: reduce) {
     * {
         animation-duration: 0.01ms !important;
@@ -79,6 +70,11 @@ select {
     }
 }
 
+/*
+ * Hunter desk tokens.
+ * Brand chrome (--mh-ink*) stays graphite; semantic --mh-page / --mh-surface flip with theme.
+ * Default = dark (no data-theme yet or data-theme="dark").
+ */
 :root {
     --black: #0d0b0b;
     --blue: #1e2640;
@@ -86,15 +82,66 @@ select {
     --gold: #9f8329;
     --gold-light: #f4ebcd;
     --gold-dark: #6a581c;
+
     --mh-font-ui: 'Figtree', 'Segoe UI', sans-serif;
     --mh-font-display: 'Syne', 'Figtree', sans-serif;
-    --mh-ink: #162033;
-    --mh-ink-deep: #0e1524;
-    --mh-ink-soft: #8b97b0;
-    --mh-gold: #c4a24a;
-    --mh-gold-light: #ecd9a2;
-    --mh-gold-dark: #7a6428;
-    --mh-rail: #eef1f6;
-    --mh-rail-ink: #1a2336;
     --mh-header-h: 3.65rem;
+    --mh-radius-sm: 0.35rem;
+    --mh-radius-md: 0.55rem;
+    --mh-cell-y: 0.4rem;
+    --mh-cell-x: 0.65rem;
+
+    /* Brand graphite + gold (header chrome; stable across themes) */
+    --mh-ink: #121a2b;
+    --mh-ink-deep: #070b12;
+    --mh-ink-soft: #9aa6bd;
+    --mh-gold: #d4b45a;
+    --mh-gold-light: #f0dfb0;
+    --mh-gold-dark: #8a7030;
+
+    /* Semantic surfaces — dark default */
+    --mh-page: #070b12;
+    --mh-surface: #121a2b;
+    --mh-surface-raised: #1a2438;
+    --mh-rail: #0e1420;
+    --mh-rail-ink: #e8ecf4;
+    --mh-text: #e8ecf4;
+    --mh-text-muted: #9aa6bd;
+    --mh-border: color-mix(in srgb, var(--mh-gold) 22%, transparent);
+    --mh-border-subtle: color-mix(in srgb, #fff 8%, transparent);
+    --mh-table-stripe: color-mix(in srgb, #fff 3.5%, transparent);
+    --mh-table-hover: color-mix(in srgb, var(--mh-gold) 10%, transparent);
+    --mh-link: var(--mh-gold-light);
+    --mh-link-hover: #fff;
+    --mh-danger: #e85d4c;
+    --mh-ok: #3dba7a;
+}
+
+html[data-theme='light'] {
+    --mh-page: #eef1f6;
+    --mh-surface: #ffffff;
+    --mh-surface-raised: #f7f8fb;
+    --mh-rail: #e4e8f0;
+    --mh-rail-ink: #1a2336;
+    --mh-text: #1a2336;
+    --mh-text-muted: #5c6b82;
+    --mh-border: color-mix(in srgb, var(--mh-ink) 12%, transparent);
+    --mh-border-subtle: color-mix(in srgb, var(--mh-ink) 8%, transparent);
+    --mh-table-stripe: color-mix(in srgb, var(--mh-ink) 3%, transparent);
+    --mh-table-hover: color-mix(in srgb, var(--mh-gold) 14%, transparent);
+    --mh-link: #7a6428;
+    --mh-link-hover: var(--mh-gold-dark);
+}
+
+html {
+    background: var(--mh-page);
+    color: var(--mh-text);
+}
+
+body {
+    background: var(--mh-page);
+    color: var(--mh-text);
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
 }

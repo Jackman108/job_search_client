@@ -1,7 +1,8 @@
 .accordion {
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
-    background: #f9f9f9;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    background: var(--mh-surface);
+    color: var(--mh-text);
     overflow: hidden;
 }
 
@@ -15,7 +16,7 @@
     padding: 6px 10px;
     font-size: 12px;
     font-weight: 600;
-    color: #333;
+    color: var(--mh-text);
     line-height: 1.2;
 }
 
@@ -29,7 +30,7 @@
     height: 0;
     border-left: 4px solid transparent;
     border-right: 4px solid transparent;
-    border-top: 5px solid #666;
+    border-top: 5px solid var(--mh-text-muted);
     transition: transform 0.15s ease;
 }
 

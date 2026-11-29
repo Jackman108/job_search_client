@@ -1,30 +1,71 @@
 .FeedbackTable {
-    font-family: Arial, sans-serif;
-    margin: 0 10vw;
+    font-family: var(--mh-font-ui);
+    margin: 0;
+    color: var(--mh-text);
 }
 
 .FeedbackTable h1 {
-    text-align: center;
-    margin: 20px 0;
+    font-family: var(--mh-font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: left;
+    margin: 0 0 0.85rem;
+    color: var(--mh-text);
 }
 
 .FeedbackTable table {
     width: 100%;
     border-collapse: collapse;
-    margin: 0 auto;
+    margin: 0;
+    background: var(--mh-surface);
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    overflow: hidden;
 }
 
 .FeedbackTable th,
 .FeedbackTable td {
-    border: 1px solid #ddd;
-    padding: 8px;
+    border-bottom: 1px solid var(--mh-border-subtle);
+    padding: var(--mh-cell-y) var(--mh-cell-x);
     text-align: left;
+    font-size: 0.875rem;
+    vertical-align: top;
+}
+
+.FeedbackTable th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mh-text-muted);
+    background: var(--mh-surface-raised);
 }
 
 .FeedbackTable tr:nth-child(even) {
-    background-color: #f9f9f9;
+    background-color: var(--mh-table-stripe);
 }
 
 .FeedbackTable tr:hover {
-    background-color: #f1f1f1;
+    background-color: var(--mh-table-hover);
+}
+
+.FeedbackTable tr:last-child td {
+    border-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .FeedbackTable {
+        overflow-x: auto;
+    }
+
+    .FeedbackTable table {
+        min-width: 36rem;
+    }
+
+    .FeedbackTable th,
+    .FeedbackTable td {
+        padding: 0.35rem 0.45rem;
+        font-size: 0.8rem;
+    }
 }

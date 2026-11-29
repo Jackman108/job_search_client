@@ -13,6 +13,7 @@ export { default as ImagePreview } from './ImagePreview/ImagePreview';
 export { default as ImageUploader } from './ImageUploader/ImageUploader';
 export { default as InteractiveButton } from './InteractiveButton/InteractiveButton';
 export { default as LanguageSwitcher } from './LanguageSwitcher/LanguageSwitcher';
+export { default as ThemeToggle } from './ThemeToggle/ThemeToggle';
 export { default as LoadingOrError } from './LoadingOrError/LoadingOrError';
 export { default as ManagementSection } from './ManagementSection/ManagementSection';
 export { default as PaymentError } from './PaymentError/PaymentError';
