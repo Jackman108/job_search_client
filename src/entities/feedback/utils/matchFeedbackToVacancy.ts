@@ -63,9 +63,9 @@ export function findFeedbackForVacancy(
     if (!title) return undefined;
 
     const company = normalizeFeedbackKey(vacancy.title_company);
+    // A10: when company is known, never fall back to title-only (duplicate titles collide).
     if (company) {
-        const withCompany = index.byTitle.get(`${title}::${company}`);
-        if (withCompany) return withCompany;
+        return index.byTitle.get(`${title}::${company}`);
     }
     return index.byTitle.get(title);
 }
