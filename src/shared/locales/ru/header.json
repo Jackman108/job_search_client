@@ -7,7 +7,8 @@
         "feedback": "Обратная связь",
         "resume": "Резюме",
         "learning": "Обучение",
-        "tgInbox": "TG inbox",
+        "tg": "Telegram",
+        "tgInbox": "Telegram",
         "payments": "Платежи",
         "subscriptions": "Подписки",
         "cryptoPayments": "Криптоплатежи"
