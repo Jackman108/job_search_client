@@ -19,6 +19,7 @@ export { default as ManagementSection } from './ManagementSection/ManagementSect
 export { default as PaymentError } from './PaymentError/PaymentError';
 export { default as PaymentSuccess } from './PaymentSuccess/PaymentSuccess';
 export { default as ServerError } from './ServerError/ServerError';
+export { default as StatusMessage } from './StatusMessage/StatusMessage';
 export { default as RenderInput } from './RenderInput/RenderInput';
 export { default as RenderRow } from './RenderRow/RenderRow';
 export { default as RenderSelect } from './RenderSelect/RenderSelect';

@@ -3,21 +3,21 @@
     flex-direction: column;
     gap: 6px;
     padding: 8px 10px;
-    background-color: #f9f9f9;
-    border-radius: 6px;
-    border: 1px solid #e0e0e0;
+    background-color: var(--mh-surface-raised);
+    border-radius: var(--mh-radius-md);
+    border: 1px solid var(--mh-border-subtle);
 }
 
 .title {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
-    color: #333;
+    color: var(--mh-text);
 }
 
 .description {
     margin: 0;
     font-size: 12px;
     line-height: 1.35;
-    color: #555;
+    color: var(--mh-text-muted);
 }

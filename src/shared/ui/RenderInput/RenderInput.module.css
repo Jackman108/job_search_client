@@ -1,6 +1,6 @@
 input:not(:-webkit-autofill) {
-    background-color: #fff;
-    color: #000;
+    background-color: var(--mh-surface);
+    color: var(--mh-text);
 }
 
 .formGroup {
@@ -15,43 +15,44 @@ input:not(:-webkit-autofill) {
     left: 0;
     width: 100%;
     height: 100%;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-sm);
     font-family: inherit;
     font-size: inherit;
-    color: white;
+    color: var(--mh-text);
     outline: none;
     padding: 1.25rem;
-    background: none;
+    background: var(--mh-surface);
     box-sizing: border-box;
 }
 
 .input:hover:not(:disabled) {
-    border-color: #3e5f8a;
+    border-color: color-mix(in srgb, var(--mh-gold) 45%, transparent);
 }
 
 .input:focus {
-    border-color: #3e5f8a;
+    border-color: var(--mh-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mh-gold) 28%, transparent);
 }
 
 .input:disabled,
 .input[aria-disabled='true'] {
-    background-color: #f0f2f4;
-    color: #6a737c;
-    border-color: #d0d5db;
+    background-color: var(--mh-surface-raised);
+    color: var(--mh-text-muted);
+    border-color: var(--mh-border-subtle);
     cursor: not-allowed;
     opacity: 0.85;
 }
 
 .input:disabled ~ .label,
 .input[aria-disabled='true'] ~ .label {
-    color: #8a93a0;
+    color: var(--mh-text-muted);
     cursor: not-allowed;
 }
 
 .label {
     position: absolute;
-    color: #3e5f8a;
+    color: var(--mh-text-muted);
     left: 1rem;
     top: 0.8rem;
     padding: 0 0.5rem;
@@ -60,7 +61,7 @@ input:not(:-webkit-autofill) {
         top 200ms ease-in,
         left 200ms ease-in,
         font-size 200ms ease-in;
-    background-color: white;
+    background-color: var(--mh-surface);
     border-radius: 2px;
 }
 
@@ -69,14 +70,15 @@ input:not(:-webkit-autofill) {
     top: -0.5rem;
     font-size: 0.8rem;
     left: 0.8rem;
+    color: var(--mh-gold);
 }
 
 .error {
-    border-color: red;
+    border-color: var(--mh-danger);
 }
 
 .errorText {
-    color: red;
+    color: var(--mh-danger);
     margin-top: 5px;
     font-size: 0.9rem;
 }

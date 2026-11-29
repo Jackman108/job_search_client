@@ -4,11 +4,13 @@
     gap: 12px;
     max-width: 420px;
     padding: 8px 4px 16px;
+    color: var(--mh-text);
 }
 
 .panel h2 {
     margin: 0 0 4px;
-    font-size: 1.25rem;
+    font-family: var(--mh-font-display);
+    font-size: 1.15rem;
 }
 
 .list {
@@ -23,14 +25,15 @@
 }
 
 .item {
-    border-left: 3px solid #c5d4c0;
+    border-left: 3px solid color-mix(in srgb, var(--mh-gold) 35%, transparent);
     padding: 8px 10px;
-    background: rgba(0, 0, 0, 0.03);
+    background: var(--mh-surface-raised);
+    border-radius: 0 var(--mh-radius-sm) var(--mh-radius-sm) 0;
 }
 
 .itemUnread {
-    border-left-color: #3d6b4f;
-    background: rgba(61, 107, 79, 0.08);
+    border-left-color: var(--mh-gold);
+    background: color-mix(in srgb, var(--mh-gold) 12%, var(--mh-surface));
 }
 
 .item h3 {
@@ -42,16 +45,20 @@
     margin: 0 0 8px;
     font-size: 0.85rem;
     line-height: 1.35;
-    opacity: 0.9;
+    color: var(--mh-text-muted);
 }
 
 .meta {
     font-size: 0.75rem;
-    opacity: 0.65;
+    color: var(--mh-text-muted);
 }
 
 .empty,
 .error {
     font-size: 0.9rem;
-    opacity: 0.8;
+    color: var(--mh-text-muted);
+}
+
+.error {
+    color: var(--mh-danger);
 }

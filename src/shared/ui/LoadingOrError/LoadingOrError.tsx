@@ -1,20 +1,24 @@
-import React from 'react';
+import { FC } from 'react';
+import StatusMessage from '../StatusMessage/StatusMessage';
 
 interface LoadingOrErrorProps {
     loading: boolean;
-    error: any;
+    error: { message?: string } | null | undefined;
     t: (key: string) => string;
     className?: string;
 }
 
-const LoadingOrError: React.FC<LoadingOrErrorProps> = ({ loading, error, t, className = '' }) => {
-    if (loading) return <p className={className}>{t('common.loading')}</p>;
-    if (error)
+const LoadingOrError: FC<LoadingOrErrorProps> = ({ loading, error, t, className = '' }) => {
+    if (loading) {
+        return <StatusMessage tone="loading" title={t('common.loading')} className={className} />;
+    }
+    if (error) {
         return (
-            <p className={className}>
-                {t('common.error')}: {error.message}
-            </p>
+            <StatusMessage tone="error" title={t('common.error')} className={className}>
+                {error.message || String(error)}
+            </StatusMessage>
         );
+    }
     return null;
 };
 

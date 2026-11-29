@@ -13,20 +13,21 @@
     width: 1rem;
     height: 1rem;
     cursor: pointer;
+    accent-color: var(--mh-gold);
 }
 
 .checkboxItem label {
     font-size: 1rem;
-    color: #333;
+    color: var(--mh-text);
     cursor: pointer;
 }
 
 .error {
-    border-color: #ff6b6b;
+    border-color: var(--mh-danger);
 }
 
 .errorText {
-    color: #ff6b6b;
+    color: var(--mh-danger);
     font-size: 0.875rem;
     margin-top: 0.5rem;
 }

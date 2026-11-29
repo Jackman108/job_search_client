@@ -1,0 +1,41 @@
+.root {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--mh-radius-md);
+    border: 1px solid var(--mh-border-subtle);
+    background: var(--mh-surface);
+    color: var(--mh-text);
+    font-family: var(--mh-font-ui);
+    text-align: left;
+}
+
+.title {
+    margin: 0 0 0.35rem;
+    font-family: var(--mh-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.body {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--mh-text-muted);
+}
+
+.loading {
+    border-color: color-mix(in srgb, var(--mh-gold) 28%, transparent);
+}
+
+.empty {
+    border-style: dashed;
+}
+
+.error {
+    border-color: color-mix(in srgb, var(--mh-danger) 40%, transparent);
+    background: color-mix(in srgb, var(--mh-danger) 10%, var(--mh-surface));
+}
+
+.error .title {
+    color: var(--mh-danger);
+}
