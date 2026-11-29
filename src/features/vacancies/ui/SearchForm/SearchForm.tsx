@@ -1,4 +1,5 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './SearchForm.module.css';
 import formLayout from '@shared/styles/FormLayout.module.css';
 import { PanelProps } from '@type';
@@ -11,9 +12,13 @@ import ProfilePreview from './ProfilePreview';
 import JobHistoryList from './JobHistoryList';
 import HhJobLiveBanner from './HhJobLiveBanner';
 import { readLastApplySnapshot } from '@shared/utils/lastApplySnapshot.utils';
+import { useHhConsent } from '@features/auth/hooks/useHhConsent';
 
 const SearchForm: FC<PanelProps> = ({ onClose }) => {
-    const { t } = useTranslation(['auth', 'search']);
+    const { t } = useTranslation(['auth', 'search', 'legal']);
+    const { record: recordHhConsent, recorded: hhConsentRecorded, error: hhConsentError } = useHhConsent();
+    const [hhConsentChecked, setHhConsentChecked] = useState(false);
+    const [hhConsentGate, setHhConsentGate] = useState<string | null>(null);
 
     const {
         token,
@@ -83,7 +88,19 @@ const SearchForm: FC<PanelProps> = ({ onClose }) => {
                         : [],
                 )}
                 onStartCreate={handleStartCreateProfile}
-                onSave={handleSaveProfile}
+                onSave={async () => {
+                    const needsHh = Boolean(formValues.email || formValues.password);
+                    if (needsHh && !hhConsentChecked && !hhConsentRecorded) {
+                        setHhConsentGate(t('legal:hh.required'));
+                        return;
+                    }
+                    if (needsHh && hhConsentChecked && !hhConsentRecorded) {
+                        const ok = await recordHhConsent();
+                        if (!ok) return;
+                    }
+                    setHhConsentGate(null);
+                    await handleSaveProfile();
+                }}
                 onDelete={handleDeleteProfile}
                 isEditing={isEditing}
                 onEditingChange={setIsEditing}
@@ -144,6 +161,25 @@ const SearchForm: FC<PanelProps> = ({ onClose }) => {
                                         />
                                     );
                                 })}
+                                <label className={styles.hhConsent}>
+                                    <input
+                                        type="checkbox"
+                                        checked={hhConsentChecked || hhConsentRecorded}
+                                        onChange={(e) => {
+                                            setHhConsentChecked(e.target.checked);
+                                            if (e.target.checked) setHhConsentGate(null);
+                                        }}
+                                    />
+                                    <span>
+                                        {t('legal:hh.label')} (
+                                        <Link to="/legal/hh-consent" target="_blank" rel="noreferrer">
+                                            {t('legal:nav.hhConsent')}
+                                        </Link>
+                                        )
+                                    </span>
+                                </label>
+                                {hhConsentGate ? <p className={styles.hhConsentErr}>{hhConsentGate}</p> : null}
+                                {hhConsentError ? <p className={styles.hhConsentErr}>{hhConsentError}</p> : null}
                             </div>
                         </Accordion>
 

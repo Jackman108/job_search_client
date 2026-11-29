@@ -105,3 +105,24 @@
     color: #fff !important;
     border-style: solid !important;
 }
+
+.hhConsent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.hhConsent input {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.hhConsentErr {
+    margin: 0.35rem 0 0;
+    color: #b42318;
+    font-size: 0.82rem;
+}
