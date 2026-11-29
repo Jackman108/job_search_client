@@ -11,6 +11,7 @@ export const navConfig: NavLinkConfig[] = [
     { path: '/feedback', labelKey: 'nav.feedback', access: 'auth' },
     { path: '/resume', labelKey: 'nav.resume', access: 'auth' },
     { path: '/learning', labelKey: 'nav.learning', access: 'auth' },
+    { path: '/tg-inbox', labelKey: 'nav.tgInbox', access: 'admin' },
     { path: '/payments', labelKey: 'nav.payments', access: 'admin' },
     { path: '/subscriptions', labelKey: 'nav.subscriptions', access: 'admin' },
     { path: '/crypto-payments', labelKey: 'nav.cryptoPayments', access: 'admin' },
