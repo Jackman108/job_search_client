@@ -12,6 +12,7 @@ export interface UserInfoProps {
     userInfo: UserProfile;
     onEdit: () => void;
     onSignOut: () => void;
+    onDeleted?: () => void;
 }
 
 export interface UserChangeProps {

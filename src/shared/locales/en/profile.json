@@ -17,6 +17,14 @@
         "cancelProfile": "Cancel",
         "editProfile": "Edit",
         "selectImage": "Select an image",
-        "signOut": "Get out"
+        "signOut": "Sign out",
+        "exportData": "Download my data",
+        "deleteAccount": "Delete account",
+        "deleteConfirm": "Yes, delete forever"
+    },
+    "data": {
+        "title": "Data and account",
+        "hint": "JSON export without passwords or tokens. Deletion erases the profile and related data.",
+        "privacyLink": "Privacy policy"
     }
 }
