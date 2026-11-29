@@ -58,9 +58,9 @@ export const boardSites: BoardSiteConfig[] = [
         formTooltip: 'Telegram · каналы',
         icon: '/icons/board-telegram.svg',
         vacanciesPath: '/tg',
-        feedbackPath: '/tg/feedback',
+        feedbackPath: '/tg/outreach',
         navVacanciesKey: 'nav.tg',
-        navFeedbackKey: 'nav.tgFeedback',
+        navFeedbackKey: 'nav.tgOutreach',
         emptyHint: 'Открытые TG-каналы за 7 дней → tg_message (email/телефон в строке).',
     },
 ];
