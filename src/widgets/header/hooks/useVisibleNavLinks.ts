@@ -2,12 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthSession } from '@features/auth';
 import { useProfile } from '@features/profile';
-import {
-    navConfig,
-    navGroupLabelKey,
-    type NavBoardStack,
-    type NavGroupId,
-} from '@shared/config/navConfig';
+import { navConfig, navGroupLabelKey, type NavBoardStack, type NavGroupId } from '@shared/config/navConfig';
 import type { NavigationMenuGroup, NavigationMenuStack } from '@shared/ui/NavigationMenu/NavigationMenu.types';
 
 const GROUP_ORDER: NavGroupId[] = ['boards', 'tools', 'admin'];
@@ -27,7 +22,9 @@ export const useVisibleNavLinks = (): NavigationMenuGroup[] => {
         };
 
         return GROUP_ORDER.map((id) => {
-            const items = navConfig.filter((item) => item.group === id && canAccess(item.access) && boardOk(item.boardFlag));
+            const items = navConfig.filter(
+                (item) => item.group === id && canAccess(item.access) && boardOk(item.boardFlag),
+            );
             if (items.length === 0) return null;
 
             if (id === 'boards') {
