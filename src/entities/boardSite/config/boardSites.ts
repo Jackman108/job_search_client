@@ -43,14 +43,15 @@ export const boardSites: BoardSiteConfig[] = [
         feedbackPath: '/jsjob/feedback',
         navVacanciesKey: 'nav.jsjobVacancies',
         navFeedbackKey: 'nav.jsjobFeedback',
-        emptyHint: 'JS Job — контур jsjob_vacancies (live apply — OPEN-WORK #31).',
+        emptyHint: 'JS Job — SERP из TG @jsjobru → jsjob_vacancies; apply = open deep-link.',
         apiPrefix: '/jsjob',
         serpPath: '/jsjob/serp',
         applyPath: '/jsjob/apply',
         feedbackRefreshPath: '/jsjob/feedback/refresh',
         jobKinds: ['jsjobSerp', 'jsjobApply', 'jsjobFeedbackRefresh'],
         openLinkLabel: 'Открыть JS Job',
-        formHint: 'Контур готов; сейчас harness — дальше live apply как у HH (см. JSJOB-APPLY.md).',
+        formHint:
+            'Live: поиск по каналу jsjobru; отклик — открытие внешней ссылки (на jsjob.ru нет кабинета кандидата как у HH).',
     },
     {
         id: 'telegram',
