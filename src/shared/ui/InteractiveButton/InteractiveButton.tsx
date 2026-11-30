@@ -27,7 +27,7 @@ const InteractiveButton = ({
     return (
         <>
             <button
-                className={styles.openButton}
+                className={`${styles.openButton} ${isComponentOpen ? styles.openButtonActive : ''}`}
                 onClick={toggleComponent}
                 onKeyDown={handleKeyPress}
                 aria-label={tooltipText}

@@ -1,8 +1,14 @@
 {
     "header": {
-        "title": "EMPLOYMENT"
+        "brand": "Market Hunter",
+        "title": "Job desk",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
     },
     "nav": {
+        "groupBoards": "Boards",
+        "groupTools": "Workspace",
+        "groupAdmin": "Admin",
         "vacancies": "HH · vacancies",
         "feedback": "HH · feedback",
         "sjVacancies": "SuperJob",
