@@ -4,6 +4,12 @@ import { Button } from '@ui';
 import useTgOutreach from '../../hooks/useTgOutreach';
 import styles from './TgOutreachPage.module.css';
 
+const statusClass = (status: string) => {
+    if (status === 'approved') return `${styles.badge} ${styles.badgeApproved}`;
+    if (status === 'sent') return `${styles.badge} ${styles.badgeSent}`;
+    return styles.badge;
+};
+
 const TgOutreachPage: FC = () => {
     const { items, loading, busy, error, reload, createFromMessages, approve, send } = useTgOutreach();
 
@@ -16,11 +22,12 @@ const TgOutreachPage: FC = () => {
             <header className={styles.header}>
                 <h1>Telegram · outreach</h1>
                 <p className={styles.hint}>
-                    Черновики писем по contact_email из каналов → approve → send (log/mailto). SMTP и TG-лички позже.
+                    Черновики писем по email из каналов → проверка → отправка. Сейчас: log/mailto. SMTP и личные
+                    сообщения в Telegram — позже.
                 </p>
                 <div className={styles.actions}>
                     <Button variant="primary" onClick={() => void createFromMessages()} disabled={busy}>
-                        {busy ? '…' : 'Черновики из inbox'}
+                        {busy ? '…' : 'Собрать черновики'}
                     </Button>
                     <Button variant="primary" onClick={() => void reload()} disabled={busy || loading}>
                         Обновить
@@ -32,17 +39,22 @@ const TgOutreachPage: FC = () => {
                 <Link className={styles.link} to="/tg">
                     ← Каналы / inbox
                 </Link>
+                {' · '}
+                <Link className={styles.link} to="/tg/feedback">
+                    Отклики HH из TG
+                </Link>
             </p>
             {loading && <p className={styles.empty}>Загрузка…</p>}
             {!loading && items.length === 0 && (
-                <p className={styles.empty}>Нет черновиков — сначала ingest с email, затем кнопка выше.</p>
+                <p className={styles.empty}>Нет черновиков — сделайте ingest с email, затем «Собрать черновики».</p>
             )}
             <ul className={styles.list}>
                 {items.map((d) => (
                     <li key={d.id} className={styles.item}>
                         <p className={styles.meta}>
-                            {d.status} · {d.toEmail}
-                            {d.channelUsername ? ` · @${d.channelUsername}` : ''}
+                            <span className={statusClass(d.status)}>{d.status}</span>
+                            <span>{d.toEmail}</span>
+                            {d.channelUsername ? <span>@{d.channelUsername}</span> : null}
                         </p>
                         <h2 className={styles.title}>{d.subject}</h2>
                         <pre className={styles.body}>{d.body}</pre>
