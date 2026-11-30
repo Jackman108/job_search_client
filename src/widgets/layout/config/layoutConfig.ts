@@ -32,6 +32,8 @@ export const layoutConfig: ButtonConfig<any>[] = [
         Component: AvitoApplyForm,
         position: 'left',
         requiresAuth: true,
+        jobKind: 'avitoSerp',
+        jobKinds: ['avitoSerp', 'avitoApply'],
     },
     {
         icon: '/icons/board-jsjob.svg',
@@ -39,6 +41,8 @@ export const layoutConfig: ButtonConfig<any>[] = [
         Component: JsJobApplyForm,
         position: 'left',
         requiresAuth: true,
+        jobKind: 'jsjobSerp',
+        jobKinds: ['jsjobSerp', 'jsjobApply'],
     },
     {
         icon: '/icons/board-telegram.svg',
