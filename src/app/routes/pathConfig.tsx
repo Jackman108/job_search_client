@@ -6,6 +6,7 @@ const FeedbackTable = lazy(() => import('@features/feedback/ui/FeedbackTable/Fee
 const ResumeSection = lazy(() => import('@features/resume/ui/ResumeSection/ResumeSection'));
 const LearningPage = lazy(() => import('@features/learning').then((m) => ({ default: m.LearningPage })));
 const TgInboxPage = lazy(() => import('@features/tgInbox').then((m) => ({ default: m.TgInboxPage })));
+const TgOutreachPage = lazy(() => import('@features/tgOutreach').then((m) => ({ default: m.TgOutreachPage })));
 const PaymentTable = lazy(() => import('@features/payments/ui/admin/payment/PaymentTable/PaymentTable'));
 const CryptoPaymentTable = lazy(
     () => import('@features/payments/ui/admin/crypto_payment/CryptoPaymentTable/CryptoPaymentTable'),
@@ -42,6 +43,7 @@ export const routes: AppRouteConfig[] = [
     { path: '/jsjob/feedback', element: <JsJobFeedbackPage />, access: 'auth' },
     { path: '/tg', element: <TgInboxPage />, access: 'auth' },
     { path: '/tg-inbox', element: <TgInboxPage />, access: 'auth' },
+    { path: '/tg/outreach', element: <TgOutreachPage />, access: 'auth' },
     { path: '/tg/feedback', element: <TelegramFeedbackPage />, access: 'auth' },
     { path: '/resume', element: <ResumeSection />, access: 'auth' },
     { path: '/learning', element: <LearningPage />, access: 'auth' },

@@ -93,6 +93,8 @@ const TgInboxPage: FC = () => {
                 </p>
             )}
             <p className={styles.hint}>
+                <Link to="/tg/outreach">Outreach (email)</Link>
+                {' · '}
                 <Link to="/tg/feedback">Обратная связь Telegram</Link>
             </p>
             <ul className={styles.list}>

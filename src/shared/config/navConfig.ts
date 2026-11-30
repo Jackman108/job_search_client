@@ -47,7 +47,7 @@ export const navConfig: NavLinkConfig[] = [
     { path: '/avito', labelKey: 'nav.avitoVacancies', access: 'auth', group: 'boards', stack: 'avito' },
     { path: '/avito/feedback', labelKey: 'nav.avitoFeedback', access: 'auth', group: 'boards', stack: 'avito' },
     { path: '/tg', labelKey: 'nav.tg', access: 'auth', group: 'boards', stack: 'telegram' },
-    { path: '/tg/feedback', labelKey: 'nav.tgFeedback', access: 'auth', group: 'boards', stack: 'telegram' },
+    { path: '/tg/outreach', labelKey: 'nav.tgOutreach', access: 'auth', group: 'boards', stack: 'telegram' },
     { path: '/resume', labelKey: 'nav.resume', access: 'auth', group: 'tools' },
     { path: '/learning', labelKey: 'nav.learning', access: 'auth', group: 'tools' },
     { path: '/payments', labelKey: 'nav.payments', access: 'admin', group: 'admin' },
