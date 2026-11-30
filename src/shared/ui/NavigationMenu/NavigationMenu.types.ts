@@ -3,8 +3,15 @@ export type NavigationMenuLink = {
     label: string;
 };
 
+export type NavigationMenuStack = {
+    id: string;
+    links: NavigationMenuLink[];
+};
+
 export type NavigationMenuGroup = {
     id: string;
     label: string;
-    links: NavigationMenuLink[];
+    /** Flat links (tools/admin) or board stacks (vacancy over feedback). */
+    links?: NavigationMenuLink[];
+    stacks?: NavigationMenuStack[];
 };

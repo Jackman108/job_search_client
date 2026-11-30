@@ -24,7 +24,23 @@ export const useProfileForm = (initialUserInfo: UserProfile) => {
     const handleInputChange = useCallback(
         (e: ChangeEvent<HTMLInputElement>) => {
             const { name, value } = e.target;
-            setFormData((prevProfile) => ({ ...prevProfile, [name]: value }));
+            setFormData((prevProfile) => ({ ...prevProfile, [name]: value }) as UserProfile);
+        },
+        [setFormData],
+    );
+
+    const handleBoardFlagChange = useCallback(
+        (key: 'hh' | 'jsjob', checked: boolean) => {
+            setFormData((prev) => {
+                const p = prev as UserProfile;
+                return {
+                    ...p,
+                    board_flags: {
+                        hh: key === 'hh' ? checked : p.board_flags?.hh !== false,
+                        jsjob: key === 'jsjob' ? checked : p.board_flags?.jsjob === true,
+                    },
+                };
+            });
         },
         [setFormData],
     );
@@ -73,6 +89,7 @@ export const useProfileForm = (initialUserInfo: UserProfile) => {
         setIsEditing: () => handleEditClick('profile', initialUserInfo),
         handleCancel: () => handleCancelClick('profile'),
         handleInputChange,
+        handleBoardFlagChange,
         handleAvatarChange,
         handleSave,
     };

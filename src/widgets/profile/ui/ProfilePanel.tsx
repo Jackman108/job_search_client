@@ -21,6 +21,7 @@ const ProfilePanel: FC<PanelProps> = () => {
         setIsEditing,
         handleCancel,
         handleInputChange,
+        handleBoardFlagChange,
         handleAvatarChange,
         handleSave,
     } = useProfileForm(userProfile || ({} as UserProfile));
@@ -37,6 +38,7 @@ const ProfilePanel: FC<PanelProps> = () => {
                             editProfile={editProfile}
                             avatarPreview={avatarPreview}
                             handleInputChange={handleInputChange}
+                            handleBoardFlagChange={handleBoardFlagChange}
                             handleAvatarChange={handleAvatarChange}
                         />
                     ) : (

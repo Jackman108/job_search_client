@@ -20,5 +20,6 @@ export interface UserChangeProps {
     editProfile: UserProfile;
     avatarPreview: string;
     handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
+    handleBoardFlagChange: (key: 'hh' | 'jsjob', checked: boolean) => void;
     handleAvatarChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
