@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@ui';
 import type { BoardSiteConfig } from '@entities/boardSite';
+import { useBoardFeedbackRefresh } from '@hooks';
 import useBoardFeedback from '../../hooks/useBoardFeedback';
 import styles from './BoardFeedbackPage.module.css';
 
@@ -10,6 +11,13 @@ type Props = { site: BoardSiteConfig };
 const BoardFeedbackPage: FC<Props> = ({ site }) => {
     const title = site.formTooltip.split('·')[0].trim();
     const { items, loading, error, reload } = useBoardFeedback(site.apiPrefix);
+    const {
+        refresh,
+        busy: refreshing,
+        error: refreshError,
+        lastEvent,
+        canRefresh,
+    } = useBoardFeedbackRefresh(site.feedbackRefreshPath, reload);
 
     if (!site.apiPrefix) {
         return (
@@ -28,12 +36,20 @@ const BoardFeedbackPage: FC<Props> = ({ site }) => {
         <section className={styles.page}>
             <h1>Обратная связь · {title}</h1>
             <p className={styles.hint}>Отдельная таблица откликов этой площадки (не HH feedbacks).</p>
-            <Button variant="primary" onClick={() => void reload()} disabled={loading}>
-                {loading ? 'Загрузка…' : 'Обновить'}
-            </Button>
-            {error && <p className={styles.error}>{error}</p>}
+            <div className={styles.actions}>
+                <Button variant="primary" onClick={() => void reload()} disabled={loading || refreshing}>
+                    {loading ? 'Загрузка…' : 'Обновить список'}
+                </Button>
+                {canRefresh ? (
+                    <Button variant="secondary" onClick={() => void refresh()} disabled={loading || refreshing}>
+                        {refreshing ? 'Синхронизация…' : 'Синхронизировать статусы'}
+                    </Button>
+                ) : null}
+            </div>
+            {lastEvent ? <p className={styles.meta}>{lastEvent}</p> : null}
+            {(error || refreshError) && <p className={styles.error}>{error || refreshError}</p>}
             {!loading && !error && items.length === 0 && (
-                <p className={styles.empty}>Пока пусто — refresh откликов подключим позже.</p>
+                <p className={styles.empty}>Пока пусто — сначала SERP/apply, затем «Синхронизировать статусы».</p>
             )}
             <ul className={styles.list}>
                 {items.map((row) => (

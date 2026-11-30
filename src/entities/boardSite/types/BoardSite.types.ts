@@ -18,6 +18,7 @@ export type BoardSiteConfig = {
     apiPrefix?: string;
     serpPath?: '/avito/serp' | '/jsjob/serp' | '/sj/serp';
     applyPath?: '/avito/apply' | '/jsjob/apply' | '/sj/apply';
+    feedbackRefreshPath?: '/avito/feedback/refresh' | '/jsjob/feedback/refresh' | '/sj/feedback/refresh';
     jobKinds?: HhJobKind[];
     openLinkLabel?: string;
     formHint?: string;

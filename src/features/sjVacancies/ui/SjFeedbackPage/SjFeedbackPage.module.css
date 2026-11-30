@@ -17,6 +17,12 @@
     opacity: 0.75;
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .empty,
 .error {
     margin: 8px 0 0;

@@ -11,7 +11,10 @@ export type HhJobKind =
     | 'avitoSerp'
     | 'avitoApply'
     | 'jsjobSerp'
-    | 'jsjobApply';
+    | 'jsjobApply'
+    | 'sjFeedbackRefresh'
+    | 'avitoFeedbackRefresh'
+    | 'jsjobFeedbackRefresh';
 
 /** POST /start|/refresh always returns 202 queue mode (detached hh-worker). */
 export interface HhQueueResponse {
