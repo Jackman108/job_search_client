@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@ui';
+import { useTgBatchApply, isHhApplyEligible } from '@shared/hooks/tgApply';
 import useTgApplyJob from '../../hooks/useTgApplyJob';
 import useTgInbox from '../../hooks/useTgInbox';
 import useTgIngestJob from '../../hooks/useTgIngestJob';
@@ -19,6 +20,7 @@ const openLabel = (site: string | null | undefined) => {
 
 const TgInboxPage: FC = () => {
     const { items, loading, error, reload } = useTgInbox();
+    const batch = useTgBatchApply(items);
     const { startIngest, jobId, status, lastEvent, busy: ingestBusy, error: ingestError } = useTgIngestJob();
     const {
         applyFromMessage,
@@ -37,7 +39,7 @@ const TgInboxPage: FC = () => {
         error: feedbackError,
     } = useTgRefreshFeedback();
 
-    const busy = ingestBusy || applyBusy || feedbackBusy;
+    const busy = ingestBusy || applyBusy || feedbackBusy || batch.busy;
 
     const onIngest = async () => {
         await startIngest();
@@ -62,7 +64,24 @@ const TgInboxPage: FC = () => {
                     <Button variant="primary" onClick={() => void reload()} disabled={busy}>
                         Обновить список
                     </Button>
+                    {batch.eligibleIds.length > 0 ? (
+                        <>
+                            <Button variant="primary" onClick={() => batch.selectAllEligible()} disabled={busy}>
+                                Выбрать HH ({batch.eligibleIds.length})
+                            </Button>
+                            <Button
+                                variant="primary"
+                                onClick={() => void batch.applySelected()}
+                                disabled={busy || batch.selected.size === 0}
+                            >
+                                {batch.busy
+                                    ? `Отклик… ${batch.progress?.done ?? 0}/${batch.progress?.total ?? 0}`
+                                    : `Откликнуть выбранные (${batch.selected.size})`}
+                            </Button>
+                        </>
+                    ) : null}
                 </div>
+                {batch.error ? <p className={styles.error}>{batch.error}</p> : null}
                 {(status || jobId) && (
                     <p className={styles.meta}>
                         Ingest {jobId || '—'} · {status || '—'}
@@ -100,11 +119,23 @@ const TgInboxPage: FC = () => {
                     const site = row.targetSite || (row.hhVacancyUrl ? 'hh' : null);
                     const href = row.primaryUrl || row.hhVacancyUrl || row.urls[0] || null;
                     const hhUrl = row.hhVacancyUrl || (site === 'hh' ? href : null);
-                    const canApplyHh = Boolean(hhUrl);
+                    const canApplyHh = isHhApplyEligible(row);
                     const when = row.postedAt || row.ingestedAt;
                     return (
                         <li key={row.id} className={styles.item}>
                             <div className={styles.rowTop}>
+                                {canApplyHh ? (
+                                    <label className={styles.check}>
+                                        <input
+                                            type="checkbox"
+                                            checked={batch.isSelected(row.id)}
+                                            disabled={busy}
+                                            onChange={() => batch.toggle(row.id)}
+                                        />
+                                    </label>
+                                ) : (
+                                    <span className={styles.checkPlaceholder} aria-hidden />
+                                )}
                                 <TgSourceBadge channel={row.channelUsername} />
                                 <TgBoardBadge site={site} />
                                 <span className={styles.meta}>{new Date(when).toLocaleString()}</span>

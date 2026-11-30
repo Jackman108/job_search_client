@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useDataApi } from '@api';
 import { useAuth } from '@app/providers/auth/useAuthContext';
-import { pollHhJobUntilSettled } from '@shared/utils/pollHhJob';
+import { pollTgJobUntilSettled } from '@shared/utils/pollTgJob';
 
 type Queued = { jobId: string; message?: string };
 
@@ -30,7 +30,7 @@ const useTgApplyJob = () => {
                 const id = res?.jobId;
                 if (!id) throw new Error('No jobId from /tg/apply');
                 setJobId(id);
-                const final = await pollHhJobUntilSettled(request, id, {
+                const final = await pollTgJobUntilSettled(request, id, {
                     onUpdate: (job) => {
                         setStatus(job.status || null);
                         setLastEvent(job.lastEvent || null);
