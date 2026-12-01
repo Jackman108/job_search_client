@@ -4,6 +4,7 @@ export { default as useClipboard } from './useClipboard';
 
 export { default as useComponentToggle } from './useComponentToggle';
 export { default as useCurrency } from './useCurrency';
+export { default as useFeatureFlags } from './useFeatureFlags';
 export { default as useLocalStorage } from './useLocalStorage';
 export { default as useSortedData } from './useSortedData';
 export { default as useTableLogic } from './useTableLogic';

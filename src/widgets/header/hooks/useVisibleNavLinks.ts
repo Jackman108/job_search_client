@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthSession } from '@features/auth';
 import { useProfile } from '@features/profile';
+import { useFeatureFlags } from '@shared/hooks';
 import { navConfig, navGroupLabelKey, type NavBoardStack, type NavGroupId } from '@shared/config/navConfig';
 import type { NavigationMenuGroup, NavigationMenuStack } from '@shared/ui/NavigationMenu/NavigationMenu.types';
 
@@ -13,6 +14,7 @@ export const useVisibleNavLinks = (): NavigationMenuGroup[] => {
     const { t } = useTranslation('header');
     const { userProfile } = useProfile();
     const flags = userProfile?.board_flags;
+    const { isEnabled } = useFeatureFlags();
 
     return useMemo(() => {
         const boardOk = (flag?: 'hh' | 'jsjob') => {
@@ -23,7 +25,8 @@ export const useVisibleNavLinks = (): NavigationMenuGroup[] => {
 
         return GROUP_ORDER.map((id) => {
             const items = navConfig.filter(
-                (item) => item.group === id && canAccess(item.access) && boardOk(item.boardFlag),
+                (item) =>
+                    item.group === id && canAccess(item.access) && boardOk(item.boardFlag) && isEnabled(item.feature),
             );
             if (items.length === 0) return null;
 
@@ -47,5 +50,5 @@ export const useVisibleNavLinks = (): NavigationMenuGroup[] => {
                 links: items.map((item) => ({ path: item.path, label: t(item.labelKey) })),
             };
         }).filter(Boolean) as NavigationMenuGroup[];
-    }, [canAccess, t, flags]);
+    }, [canAccess, t, flags, isEnabled]);
 };

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { PAYMENT_METHOD_OPTIONS, PAYMENT_METHOD } from '@entities/payment';
 import { PaymentFormProps } from '@entities/payment';
 import { usePaymentForm } from '@features/payments/hooks';
+import { useFeatureFlags } from '@shared/hooks';
 import styles from './PaymentSelectionForm.module.css';
 
 /**
@@ -13,12 +14,16 @@ import styles from './PaymentSelectionForm.module.css';
 const PaymentSelectionForm: React.FC<PaymentFormProps> = (props) => {
     const { t } = useTranslation('payments');
     const { formData, handleChange, handleSubmit, handleCancel, isLoading } = usePaymentForm(props);
+    const { isEnabled } = useFeatureFlags();
+    const methodOptions = isEnabled('crypto')
+        ? PAYMENT_METHOD_OPTIONS
+        : PAYMENT_METHOD_OPTIONS.filter((option) => option.value !== PAYMENT_METHOD.CRYPTO);
 
     return (
         <form onSubmit={handleSubmit} className={styles.form}>
             <RenderSelect
                 label={t('form.paymentMethod')}
-                options={PAYMENT_METHOD_OPTIONS}
+                options={methodOptions}
                 name="payment_method"
                 value={formData.payment_method || PAYMENT_METHOD.WEBPAY}
                 onChange={handleChange}
