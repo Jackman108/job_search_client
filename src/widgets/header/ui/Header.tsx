@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
-import { LanguageSwitcher } from '@ui';
+import { LanguageSwitcher, ThemeToggle } from '@ui';
 import NavigationMenu from '@shared/ui/NavigationMenu/NavigationMenu';
 import { useTranslation } from 'react-i18next';
 import { useVisibleNavLinks } from '../hooks/useVisibleNavLinks';
@@ -28,6 +28,7 @@ const Header: FC = () => {
                 </div>
 
                 <div className={styles.controls}>
+                    <ThemeToggle />
                     <LanguageSwitcher />
                     <button
                         type="button"

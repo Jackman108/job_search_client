@@ -1,0 +1,37 @@
+.switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem;
+    border: 1px solid color-mix(in srgb, #fff 16%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, #fff 5%, transparent);
+}
+
+.btn {
+    border: 0;
+    border-radius: 0.35rem;
+    padding: 0.28rem 0.5rem;
+    background: transparent;
+    color: color-mix(in srgb, #fff 72%, var(--mh-gold-light));
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn:hover {
+    color: #fff;
+    background: color-mix(in srgb, #fff 8%, transparent);
+}
+
+.btnActive {
+    color: var(--mh-ink-deep);
+    background: var(--mh-gold);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 1px;
+}
