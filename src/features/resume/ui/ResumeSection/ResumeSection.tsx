@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button, UnauthorizedMessage } from '@ui';
+import { Button, StatusMessage, UnauthorizedMessage } from '@ui';
 import { useResumeData } from '../../hooks/useResumeData';
 import styles from './ResumeSection.module.css';
 import ResumeChange from '@features/resume/ui/ResumeChange/ResumeChange';
@@ -27,15 +27,14 @@ const ResumeSection = () => {
         loadData,
     } = useResumeData(config);
 
-    if (loading) return <div>{LOCALES.LOADING}</div>;
+    if (loading) return <StatusMessage tone="loading" title={LOCALES.LOADING} />;
     if (error) return <UnauthorizedMessage />;
     const hasResume = fetchedData.resume && !isEditing.resume && !isCreating.resume;
 
     return (
         <div>
-            <Link to="/" className="home-button">
-                {' '}
-                🏠{' '}
+            <Link to="/" className={styles.homeLink}>
+                ← К вакансиям
             </Link>
             <ResumeSyncFromHh onSynced={loadData} />
             {Object.entries(config).map(([type, item]) => {

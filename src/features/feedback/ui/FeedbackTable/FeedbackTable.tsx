@@ -1,5 +1,5 @@
 import { FC, useMemo } from 'react';
-import { UnauthorizedMessage } from '@ui';
+import { StatusMessage, UnauthorizedMessage } from '@ui';
 import styles from './FeedbackTable.module.css';
 import { useSortedData } from '@hooks';
 import { LOCALES } from '@config';
@@ -26,8 +26,14 @@ const FeedbackTable: FC = () => {
     );
     const { sortedData: sortedFeedbacks, handleSort, getSortArrow } = useSortedData(feedbacks || [], sortOptions);
 
-    if (loading) return <div>{LOCALES.LOADING}</div>;
-    if (feedbacks.length === 0 && !feedbackError) return <div>{LOCALES.WELCOME_MESSAGE}</div>;
+    if (loading) return <StatusMessage tone="loading" title={LOCALES.LOADING} />;
+    if (feedbacks.length === 0 && !feedbackError) {
+        return (
+            <StatusMessage tone="empty" title="Пока нет откликов">
+                {LOCALES.WELCOME_MESSAGE}
+            </StatusMessage>
+        );
+    }
     if (feedbackError) return <UnauthorizedMessage />;
 
     return (

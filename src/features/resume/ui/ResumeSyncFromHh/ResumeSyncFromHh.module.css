@@ -4,7 +4,8 @@
     gap: 0.75rem;
     margin: 0 0 1.25rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid var(--mh-border-subtle);
+    color: var(--mh-text);
 }
 
 .row {
@@ -17,9 +18,9 @@
 .notice {
     margin: 0;
     padding: 0.65rem 0.75rem;
-    border-radius: 4px;
-    background: rgba(180, 120, 0, 0.12);
-    border: 1px solid rgba(180, 120, 0, 0.35);
+    border-radius: var(--mh-radius-sm);
+    background: color-mix(in srgb, var(--mh-gold) 14%, var(--mh-surface));
+    border: 1px solid color-mix(in srgb, var(--mh-gold) 35%, transparent);
     font-size: 0.9rem;
     line-height: 1.35;
 }
@@ -27,16 +28,17 @@
 .hint {
     margin: 0;
     font-size: 0.85rem;
-    opacity: 0.75;
+    color: var(--mh-text-muted);
 }
 
 .error {
     margin: 0;
-    color: #b00020;
+    color: var(--mh-danger);
     font-size: 0.9rem;
 }
 
 .status {
     margin: 0;
     font-size: 0.9rem;
+    color: var(--mh-text-muted);
 }

@@ -1,28 +1,38 @@
 .label {
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 5px;
+    color: var(--mh-text-muted);
+    font-size: 0.85rem;
 }
 
 .select {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-sm);
     box-sizing: border-box;
-}
-
-.select {
-    background-color: #fff;
+    background-color: var(--mh-surface);
+    color: var(--mh-text);
     appearance: none;
     text-align: center;
     cursor: pointer;
 }
 
+.select:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--mh-gold) 45%, transparent);
+}
+
+.select:focus {
+    outline: none;
+    border-color: var(--mh-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mh-gold) 28%, transparent);
+}
+
 .select:disabled,
 .select[aria-disabled='true'] {
-    background-color: #f0f2f4;
-    color: #6a737c;
-    border-color: #d0d5db;
+    background-color: var(--mh-surface-raised);
+    color: var(--mh-text-muted);
+    border-color: var(--mh-border-subtle);
     cursor: not-allowed;
     opacity: 0.85;
 }

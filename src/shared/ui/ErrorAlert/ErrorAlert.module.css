@@ -1,12 +1,12 @@
 .errorAlert {
-    padding: 16px;
-    background-color: #ffebee;
-    color: #c62828;
-    border: 1px solid #c62828;
-    border-radius: 4px;
-    margin-bottom: 16px;
-    font-size: 14px;
-    text-align: center;
+    padding: 0.85rem 1rem;
+    background-color: color-mix(in srgb, var(--mh-danger) 14%, var(--mh-surface));
+    color: var(--mh-text);
+    border: 1px solid color-mix(in srgb, var(--mh-danger) 45%, transparent);
+    border-radius: var(--mh-radius-md);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: left;
 }
 
 .errorAlert p {

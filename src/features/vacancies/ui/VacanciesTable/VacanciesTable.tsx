@@ -1,7 +1,7 @@
 import { FC, useMemo } from 'react';
 import { useVacancyContext } from '@app/providers/vacancy/useVacancyContext';
 import styles from './VacanciesTable.module.css';
-import { ErrorAlert, Graph, Tooltip, UnauthorizedMessage } from '@ui';
+import { ErrorAlert, Graph, StatusMessage, Tooltip, UnauthorizedMessage } from '@ui';
 import { TABLE_VACANCIES } from '@entities/vacancy';
 import { useFeedbackByVacancyId } from '@entities/feedback';
 import useTableHandlers from '@features/vacancies/hooks/useTableHandlers';
@@ -32,8 +32,14 @@ const VacanciesTable: FC = () => {
         error: sortError,
     } = useTableHandlers(rows);
 
-    if (loading) return <div>{LOCALES.LOADING}</div>;
-    if (vacancies.length === 0 && !vacancyError) return <div>{LOCALES.WELCOME_MESSAGE}</div>;
+    if (loading) return <StatusMessage tone="loading" title={LOCALES.LOADING} />;
+    if (vacancies.length === 0 && !vacancyError) {
+        return (
+            <StatusMessage tone="empty" title="Пока нет обработанных вакансий">
+                {LOCALES.WELCOME_MESSAGE}
+            </StatusMessage>
+        );
+    }
     if (vacancyError) return <UnauthorizedMessage />;
 
     return (

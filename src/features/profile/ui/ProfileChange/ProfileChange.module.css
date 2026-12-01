@@ -6,6 +6,7 @@
     width: 100%;
     margin: 0 auto;
     padding: 1rem;
+    color: var(--mh-text);
 }
 
 .avatarContainer {
@@ -24,8 +25,9 @@
 .boardFlags {
     width: 100%;
     max-width: 22rem;
-    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-    border-radius: 0.5rem;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    background: var(--mh-surface-raised);
     padding: 0.75rem 1rem;
     display: flex;
     flex-direction: column;

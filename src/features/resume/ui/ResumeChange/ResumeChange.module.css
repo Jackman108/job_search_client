@@ -1,10 +1,12 @@
 .createForm {
     max-width: 600px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.15rem;
+    background-color: var(--mh-surface);
+    color: var(--mh-text);
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    box-shadow: 0 8px 24px color-mix(in srgb, #000 16%, transparent);
 }
 
 .formField {
@@ -16,29 +18,28 @@
     gap: 1rem;
     justify-content: flex-end;
     margin-top: 2rem;
+    flex-wrap: wrap;
 }
 
-/* Анимации для интерактивных элементов */
 input:focus,
 input:hover,
 .checkboxItem input:focus,
 .checkboxItem input:hover,
 .radioItem input:focus,
 .radioItem input:hover {
-    border-color: #3e5f8a;
-    box-shadow: 0 0 5px rgba(62, 95, 138, 0.5);
+    border-color: var(--mh-gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mh-gold) 28%, transparent);
     transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-/* Улучшенные стили для ошибок */
 .error {
-    border-color: #ff6b6b !important;
+    border-color: var(--mh-danger) !important;
 }
 
 .errorText {
-    color: #ff6b6b;
+    color: var(--mh-danger);
     font-size: 0.875rem;
     margin-top: 0.5rem;
 }

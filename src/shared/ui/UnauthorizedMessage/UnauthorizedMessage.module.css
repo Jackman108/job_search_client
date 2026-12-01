@@ -1,12 +1,18 @@
-/* UnauthorizedMessage.module.css */
 .errorMessage {
-    color: gray;
-    font-size: 1.5rem;
-    text-align: center;
-    margin-top: 20px;
+    margin: 2rem auto;
+    max-width: 28rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--mh-radius-md);
+    border: 1px solid var(--mh-border-subtle);
+    background: var(--mh-surface);
+    color: var(--mh-text);
+    font-family: var(--mh-font-ui);
+    font-size: 1rem;
+    line-height: 1.45;
+    text-align: left;
 }
 
 .home-button {
     display: inline-block;
-    margin-bottom: 20px;
+    margin: 0 0 1rem;
 }
