@@ -145,3 +145,15 @@ body {
         background-color 0.2s ease,
         color 0.2s ease;
 }
+
+/* A11y · visible focus for keyboard users (hunter gold) */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+    :where(button, [role='button'], .openButton, a.homeLink) {
+        min-height: 2.75rem;
+    }
+}

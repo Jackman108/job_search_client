@@ -1,34 +1,46 @@
 .card {
-    border: 3px solid transparent;
-    border-radius: 8px;
-    padding: 40px 10px;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    padding: 1.15rem 1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+    text-align: left;
     width: 100%;
+    background: var(--mh-surface);
+    color: var(--mh-text);
+    min-height: 2.75rem;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    opacity: 0.9;
+    border-color: color-mix(in srgb, var(--mh-gold) 40%, transparent);
+    transform: translateY(-1px);
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 2px;
 }
 
 .selected {
-    border: 3px solid black;
-    background-color: #f0f8ff;
-    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.2);
+    border-color: var(--mh-gold);
+    background: color-mix(in srgb, var(--mh-gold) 12%, var(--mh-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mh-gold) 35%, transparent);
 }
 
 .label {
-    font-size: 1.25rem;
-    margin-bottom: 1.6rem;
-    color: white;
+    font-family: var(--mh-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+    color: var(--mh-text);
 }
 
 .price {
-    font-size: 1.6rem;
-    font-weight: bold;
-    color: #007bff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--mh-gold-light);
+    font-variant-numeric: tabular-nums;
 }

@@ -1,24 +1,47 @@
 .container {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    height: 100vh;
-    text-align: center;
-    padding: 20px;
+    min-height: calc(100vh - var(--mh-header-h));
+    text-align: left;
+    padding: 1.5rem;
+    color: var(--mh-text);
+    background: var(--mh-page);
+    gap: 0.75rem;
 }
 
 .button {
-    margin: 10px 0;
-    padding: 10px 20px;
-    font-size: 16px;
+    margin: 0.35rem 0;
+    padding: 0.65rem 1.15rem;
+    min-height: 2.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
+    border: 0;
+    border-radius: var(--mh-radius-sm);
+    background: var(--mh-gold);
+    color: var(--mh-ink-deep);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 2px;
 }
 
 .homeLink {
-    margin-top: 10px;
+    margin-top: 0.35rem;
     display: inline-block;
     text-decoration: none;
-    color: #1976d2;
-    font-size: 16px;
+    color: var(--mh-link);
+    font-size: 0.95rem;
+    font-weight: 500;
+    min-height: 2.75rem;
+    line-height: 2.75rem;
+}
+
+.homeLink:hover {
+    color: var(--mh-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }

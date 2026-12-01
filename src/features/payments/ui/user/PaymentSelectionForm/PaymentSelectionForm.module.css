@@ -1,16 +1,24 @@
 .form {
     max-width: 400px;
-    margin: 20px auto;
-    padding: 100px 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    margin: 1.25rem auto;
+    padding: 1.15rem;
+    border: 1px solid var(--mh-border-subtle);
+    border-radius: var(--mh-radius-md);
+    background: var(--mh-surface);
+    color: var(--mh-text);
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0.85rem;
 }
 
 .buttonGroup {
     display: flex;
-    gap: 10px;
-    justify-content: center;
+    gap: 0.65rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.buttonGroup button:focus-visible {
+    outline: 2px solid var(--mh-gold);
+    outline-offset: 2px;
 }

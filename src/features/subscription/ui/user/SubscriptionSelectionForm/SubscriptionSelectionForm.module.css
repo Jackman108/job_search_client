@@ -1,37 +1,38 @@
 .formContainer {
     max-width: 400px;
-    margin: 20px auto;
-    padding: 20px 0;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 1.25rem auto;
+    padding: 1.25rem 0;
+    color: var(--mh-text);
 }
 
 .formDescription {
-    font-size: 1rem;
-    color: #555;
-    text-align: center;
-    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--mh-text-muted);
+    text-align: left;
+    margin-bottom: 0.75rem;
+    line-height: 1.45;
 }
 
 .form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0.85rem;
 }
 
 .cardContainer {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.65rem;
 }
 
 .buttonGroup {
     display: flex;
-    gap: 10px;
+    gap: 0.65rem;
     justify-content: space-between;
+    flex-wrap: wrap;
 }
 
-.buttonGroup button:focus {
-    outline: 2px solid #007bff;
+.buttonGroup button:focus-visible {
+    outline: 2px solid var(--mh-gold);
     outline-offset: 2px;
 }
