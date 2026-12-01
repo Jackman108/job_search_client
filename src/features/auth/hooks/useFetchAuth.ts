@@ -27,7 +27,8 @@ const useFetchAuth = () => {
 
     const login = useMutation<AxiosResponse<AuthResponse>, Error, { email: string; password: string }>({
         mutationFn: async ({ email, password }: { email: string; password: string }) => {
-            return await request<AuthResponse>('post', '/auth/login', { email, password }, { withCredentials: false });
+            // withCredentials required so Set-Cookie `refreshtoken` is stored (cross-origin :8001).
+            return await request<AuthResponse>('post', '/auth/login', { email, password }, { withCredentials: true });
         },
         onSuccess: (response: AxiosResponse<AuthResponse>) => {
             if (isTokenExpired(decodeToken(response.data.accessToken).exp)) {
@@ -73,9 +74,9 @@ const useFetchAuth = () => {
                     password,
                     passwordRepeat,
                 },
-                { withCredentials: false },
+                { withCredentials: true },
             );
-            return await request<AuthResponse>('post', '/auth/login', { email, password }, { withCredentials: false });
+            return await request<AuthResponse>('post', '/auth/login', { email, password }, { withCredentials: true });
         },
         onSuccess: (response: AxiosResponse<AuthResponse>) => {
             setToken(response.data.accessToken);

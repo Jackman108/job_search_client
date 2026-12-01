@@ -19,7 +19,11 @@ export const refreshAccessToken = (): Promise<string | null> => {
                 return accessToken;
             })
             .catch((error) => {
-                console.warn('refreshAccessToken failed', error?.response?.status ?? error?.message ?? error);
+                const status = error?.response?.status;
+                // 401 before first login (or cookie blocked) is expected — access JWT may still be in localStorage.
+                if (status !== 401) {
+                    console.warn('refreshAccessToken failed', status ?? error?.message ?? error);
+                }
                 return null;
             })
             .finally(() => {
