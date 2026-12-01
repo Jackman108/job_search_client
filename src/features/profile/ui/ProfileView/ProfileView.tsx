@@ -1,38 +1,34 @@
-import React from 'react';
-import { Avatar, Button, RenderRow } from '@ui';
-import styles from './ProfileView.module.css';
+import { FC } from 'react';
+import { Avatar, Button } from '@ui';
 import { useTranslation } from 'react-i18next';
 import { UserInfoProps } from '@features/profile/props/Profile.props';
+import ProfileRankCard from '../ProfileRankCard/ProfileRankCard';
+import styles from './ProfileView.module.css';
 
-const ProfileView: React.FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut }) => {
+const ProfileView: FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut }) => {
     const { t } = useTranslation('profile');
 
     return (
         <div className={styles.profileInfo}>
             <Avatar src={userInfo.avatar} className={styles.avatar} />
 
-            <div className={styles.infoContainer}>
-                <RenderRow label={t('row.firstName')} value={userInfo.first_name} />
-                <RenderRow label={t('row.lastName')} value={userInfo.last_name} />
-                <RenderRow label={t('row.balance')} value={userInfo.balance} />
-                <RenderRow label={t('row.spinCount')} value={userInfo.spin_count} />
-                <RenderRow label={t('row.successfulResponses')} value={userInfo.successful_responses_count} />
-                <RenderRow
-                    label={t('row.rank')}
-                    value={userInfo.rank ? `${userInfo.rank.title} · ур. ${userInfo.rank.level}` : '—'}
-                />
-                <RenderRow
-                    label={t('row.rankProgress')}
-                    value={
-                        userInfo.rank
-                            ? userInfo.rank.nextTitle
-                                ? `${userInfo.rank.progressPct}% → ${userInfo.rank.nextTitle}`
-                                : `${userInfo.rank.progressPct}%`
-                            : '—'
-                    }
-                />
-                <RenderRow label={t('row.currentStatus')} value={userInfo.current_status} />
-            </div>
+            <p className={styles.name}>
+                {userInfo.first_name} {userInfo.last_name}
+            </p>
+            <p className={styles.status}>
+                {t('row.currentStatus')}: <strong>{userInfo.current_status}</strong>
+            </p>
+
+            <ProfileRankCard
+                rank={userInfo.rank}
+                spinCount={userInfo.spin_count}
+                successfulResponses={userInfo.successful_responses_count}
+                balance={userInfo.balance}
+                rankLabel={t('row.rank')}
+                spinsLabel={t('row.spinCount')}
+                successLabel={t('row.successfulResponses')}
+                balanceLabel={t('row.balance')}
+            />
 
             <div className={styles.buttonGroup}>
                 <Button variant="primary" onClick={onEdit}>
@@ -45,4 +41,5 @@ const ProfileView: React.FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut }) =
         </div>
     );
 };
+
 export default ProfileView;

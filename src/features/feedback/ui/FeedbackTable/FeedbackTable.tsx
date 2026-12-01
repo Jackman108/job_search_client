@@ -14,13 +14,23 @@ const statusComparator = (a: Feedback, b: Feedback, direction: SortDirection): n
     return direction === 'ascending' ? cmp : -cmp;
 };
 
+const byFeedbackDate = (a: Feedback, b: Feedback, direction: SortDirection): number => {
+    const aTime = Date.parse(a.feedback_date || '') || 0;
+    const bTime = Date.parse(b.feedback_date || '') || 0;
+    const cmp = aTime - bTime;
+    return direction === 'ascending' ? cmp : -cmp;
+};
+
 const FeedbackTable: FC = () => {
     const { feedbacks, loading, error: feedbackError, deleteFeedback } = useFetchFeedbacks();
     const sortOptions = useMemo(
         () => ({
-            initialKey: 'response_status' as const,
-            initialDirection: 'ascending' as const,
-            comparators: { response_status: statusComparator },
+            initialKey: 'feedback_date' as const,
+            initialDirection: 'descending' as const,
+            comparators: {
+                feedback_date: byFeedbackDate,
+                response_status: statusComparator,
+            },
         }),
         [],
     );
@@ -39,6 +49,7 @@ const FeedbackTable: FC = () => {
     return (
         <div className={styles.FeedbackTable}>
             <h1>{FEEDBACK_HEADER.tableTitle}</h1>
+            <p className={styles.hint}>Сортировка: сначала свежие ответы</p>
             <table>
                 <FeedbackHeader handleSort={handleSort} getSortArrow={getSortArrow} />
                 <tbody>

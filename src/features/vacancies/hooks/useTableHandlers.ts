@@ -5,21 +5,28 @@ import { Vacancy } from '@entities/vacancy';
 import { feedbackStatusRank } from '@entities/feedback';
 import type { SortDirection } from '@type';
 
+const byResponseDate = (a: Vacancy, b: Vacancy, direction: SortDirection): number => {
+    const aTime = Date.parse(a.response_date || '') || 0;
+    const bTime = Date.parse(b.response_date || '') || 0;
+    const cmp = aTime - bTime;
+    return direction === 'ascending' ? cmp : -cmp;
+};
+
 const feedbackStatusComparator = (a: Vacancy, b: Vacancy, direction: SortDirection): number => {
     const cmp = feedbackStatusRank(a.feedback_status) - feedbackStatusRank(b.feedback_status);
     if (cmp !== 0) return direction === 'ascending' ? cmp : -cmp;
-    const aTime = Date.parse(a.response_date || '') || 0;
-    const bTime = Date.parse(b.response_date || '') || 0;
-    const byDate = bTime - aTime;
-    return direction === 'ascending' ? byDate : -byDate;
+    return byResponseDate(a, b, 'descending');
 };
 
 const useTableHandlers = (initialData: Vacancy[]) => {
     const sortOptions = useMemo(
         () => ({
-            initialKey: 'feedback_status' as const,
-            initialDirection: 'ascending' as const,
-            comparators: { feedback_status: feedbackStatusComparator },
+            initialKey: 'response_date' as const,
+            initialDirection: 'descending' as const,
+            comparators: {
+                response_date: byResponseDate,
+                feedback_status: feedbackStatusComparator,
+            },
         }),
         [],
     );
