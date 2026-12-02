@@ -42,7 +42,12 @@ const ProfilePanel: FC<PanelProps> = () => {
                             handleAvatarChange={handleAvatarChange}
                         />
                     ) : (
-                        <ProfileView userInfo={userProfile} onEdit={setIsEditing} onSignOut={handleSignOut} />
+                        <ProfileView
+                            userInfo={userProfile}
+                            onEdit={setIsEditing}
+                            onSignOut={handleSignOut}
+                            onDeleted={handleSignOut}
+                        />
                     )}
                     <LoadingOrError loading={profileLoading} error={profileError} t={t} />
                 </div>

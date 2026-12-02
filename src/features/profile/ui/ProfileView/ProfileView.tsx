@@ -3,9 +3,10 @@ import { Avatar, Button } from '@ui';
 import { useTranslation } from 'react-i18next';
 import { UserInfoProps } from '@features/profile/props/Profile.props';
 import ProfileRankCard from '../ProfileRankCard/ProfileRankCard';
+import { ProfileDataSection } from '../ProfileDataSection/ProfileDataSection';
 import styles from './ProfileView.module.css';
 
-const ProfileView: FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut }) => {
+const ProfileView: FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut, onDeleted }) => {
     const { t } = useTranslation('profile');
 
     return (
@@ -38,6 +39,8 @@ const ProfileView: FC<UserInfoProps> = ({ userInfo, onEdit, onSignOut }) => {
                     {t('button.signOut')}
                 </Button>
             </div>
+
+            <ProfileDataSection onDeleted={onDeleted ?? onSignOut} />
         </div>
     );
 };
