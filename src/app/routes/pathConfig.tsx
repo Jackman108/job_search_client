@@ -16,6 +16,7 @@ const SubscriptionTable = lazy(() => import('@features/subscription/ui/admin/Sub
 const PaymentSuccess = lazy(() => import('@ui').then((module) => ({ default: module.PaymentSuccess })));
 const PaymentError = lazy(() => import('@ui').then((module) => ({ default: module.PaymentError })));
 const ServerError = lazy(() => import('@ui').then((module) => ({ default: module.ServerError })));
+const LegalDocPage = lazy(() => import('@features/legal').then((m) => ({ default: m.LegalDocPage })));
 
 const SuperJobVacanciesPage = lazy(() => import('@features/sjVacancies').then((m) => ({ default: m.SjVacanciesPage })));
 const SuperJobFeedbackPage = lazy(() => import('@features/sjVacancies').then((m) => ({ default: m.SjFeedbackPage })));
@@ -56,4 +57,5 @@ export const routes: AppRouteConfig[] = [
     { path: '/payment/error', element: <PaymentError />, access: 'public' },
     { path: '/crypto-payments', element: <CryptoPaymentTable />, access: 'admin', feature: 'crypto' },
     { path: '/server-error', element: <ServerError />, access: 'public' },
+    { path: '/legal/:docId', element: <LegalDocPage />, access: 'public' },
 ];

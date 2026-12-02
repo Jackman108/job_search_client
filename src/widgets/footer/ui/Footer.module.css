@@ -1,0 +1,42 @@
+.footer {
+    border-top: 1px solid var(--mh-border, #c9d4ce);
+    background: color-mix(in srgb, var(--mh-surface, #f8faf8) 88%, transparent);
+    padding: 1rem 1.25rem 1.35rem;
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.55rem;
+}
+
+.mark {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--mh-text, #14201c);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+}
+
+.links a {
+    color: var(--mh-muted, #5a6b64);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.links a:hover {
+    color: var(--mh-accent, #1f6f5b);
+}
+
+.note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--mh-muted, #7a8a83);
+}

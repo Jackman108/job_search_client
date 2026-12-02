@@ -1,0 +1,59 @@
+.page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+    text-align: left;
+}
+
+.meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mh-muted, #7a8a83);
+}
+
+.page h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    line-height: 1.25;
+}
+
+.disclaimer {
+    margin: 0 0 1.4rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--mh-border, #c9d4ce);
+    background: color-mix(in srgb, var(--mh-accent-soft, #d7eee6) 55%, transparent);
+    color: var(--mh-muted, #5a6b64);
+    font-size: 0.92rem;
+}
+
+.section {
+    margin-bottom: 1.35rem;
+}
+
+.section h2 {
+    margin: 0 0 0.55rem;
+    font-size: 1.1rem;
+}
+
+.section p {
+    margin: 0 0 0.65rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--mh-text, #14201c) 92%, transparent);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.1rem;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--mh-border, #c9d4ce);
+}
+
+.nav a {
+    font-weight: 650;
+    text-decoration: none;
+}

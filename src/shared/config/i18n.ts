@@ -16,6 +16,8 @@ import cryptoPaymentRu from '@shared/locales/ru/cryptoPayment.json';
 import cryptoPaymentEn from '@shared/locales/en/cryptoPayment.json';
 import errorsRu from '@shared/locales/ru/errors.json';
 import errorsEn from '@shared/locales/en/errors.json';
+import legalRu from '@shared/locales/ru/legal.json';
+import legalEn from '@shared/locales/en/legal.json';
 
 export const defaultNS = 'subscriptions';
 
@@ -34,6 +36,7 @@ export const initializeI18n = async () => {
                 search: searchRu,
                 cryptoPayments: cryptoPaymentRu,
                 errors: errorsRu,
+                legal: legalRu,
             },
             en: {
                 subscriptions: subscriptionEn,
@@ -44,6 +47,7 @@ export const initializeI18n = async () => {
                 search: searchEn,
                 cryptoPayments: cryptoPaymentEn,
                 errors: errorsEn,
+                legal: legalEn,
             },
         },
         defaultNS,
