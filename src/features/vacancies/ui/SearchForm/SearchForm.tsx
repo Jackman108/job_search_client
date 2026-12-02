@@ -1,5 +1,4 @@
 import { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
 import styles from './SearchForm.module.css';
 import formLayout from '@shared/styles/FormLayout.module.css';
 import { PanelProps } from '@type';
@@ -11,6 +10,7 @@ import { FILTER_OPTION_KEYS, LOGIN_FIELD_KEYS, VACANCY_SECTION_KEYS } from './se
 import ProfilePreview from './ProfilePreview';
 import JobHistoryList from './JobHistoryList';
 import HhJobLiveBanner from './HhJobLiveBanner';
+import { HhConsentField } from './HhConsentField';
 import { readLastApplySnapshot } from '@shared/utils/lastApplySnapshot.utils';
 import { useHhConsent } from '@features/auth/hooks/useHhConsent';
 
@@ -161,25 +161,16 @@ const SearchForm: FC<PanelProps> = ({ onClose }) => {
                                         />
                                     );
                                 })}
-                                <label className={styles.hhConsent}>
-                                    <input
-                                        type="checkbox"
-                                        checked={hhConsentChecked || hhConsentRecorded}
-                                        onChange={(e) => {
-                                            setHhConsentChecked(e.target.checked);
-                                            if (e.target.checked) setHhConsentGate(null);
-                                        }}
-                                    />
-                                    <span>
-                                        {t('legal:hh.label')} (
-                                        <Link to="/legal/hh-consent" target="_blank" rel="noreferrer">
-                                            {t('legal:nav.hhConsent')}
-                                        </Link>
-                                        )
-                                    </span>
-                                </label>
-                                {hhConsentGate ? <p className={styles.hhConsentErr}>{hhConsentGate}</p> : null}
-                                {hhConsentError ? <p className={styles.hhConsentErr}>{hhConsentError}</p> : null}
+                                <HhConsentField
+                                    checked={hhConsentChecked}
+                                    recorded={hhConsentRecorded}
+                                    gate={hhConsentGate}
+                                    apiError={hhConsentError}
+                                    onCheckedChange={(v) => {
+                                        setHhConsentChecked(v);
+                                        if (v) setHhConsentGate(null);
+                                    }}
+                                />
                             </div>
                         </Accordion>
 
