@@ -73,6 +73,7 @@ const useFetchAuth = () => {
                     email,
                     password,
                     passwordRepeat,
+                    acceptLegal: true,
                 },
                 { withCredentials: true },
             );

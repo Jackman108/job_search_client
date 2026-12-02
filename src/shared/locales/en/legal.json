@@ -13,5 +13,9 @@
     "signup": {
         "privacy": "I agree to personal data processing and the offer terms",
         "required": "Consent to personal data processing and the offer is required"
+    },
+    "hh": {
+        "label": "I consent to connecting HH / rabota.by and understand automation risks",
+        "required": "HH consent is required before saving board credentials"
     }
 }
