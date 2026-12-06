@@ -26,10 +26,13 @@ export interface HhQueueResponse {
 export type HhApplyEndReason = 'last_page' | 'page_cap' | 'apply_cap' | 'dry_run' | 'stopped' | 'aborted';
 
 export interface HhApplySummary {
-    /** Alias of foundListed (legacy). */
+    /** max(foundListed, processed) — never undercounts success+skip+fail. */
     found?: number;
+    /** SERP header «Найдено N» after filters. */
     foundListed?: number;
+    /** Page-1 applyable cards not already in DB at announce. */
     applyablePage1?: number;
+    /** Unique SERP applyable already in DB seen this run (not total DB size). */
     alreadyInDb?: number;
     success: number;
     skipped: number;
