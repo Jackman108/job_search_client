@@ -34,7 +34,7 @@ const HhJobLiveBanner = ({ status, lastEvent, awaitingCaptcha, summary }: HhJobL
                     ) : null}
                     {typeof already === 'number' && already > 0 ? (
                         <li>
-                            Уже в базе: <strong>{already}</strong>
+                            Уже в базе на SERP: <strong>{already}</strong>
                         </li>
                     ) : null}
                     {typeof summary?.success === 'number' && (summary.success > 0 || summary.failed > 0) ? (

@@ -20,6 +20,8 @@ const HhJobDoneModal = ({
     const title = doneModalTitle(endReason);
     const body = doneModalBody(endReason);
     const listed = foundListed ?? found;
+    const processed = success + skipped + failed;
+    const showProcessed = processed > 0 && processed !== listed;
     const failRows = formatFailReasonRows(failReasons);
     const panelRef = useFocusTrap<HTMLDivElement>(true);
 
@@ -55,7 +57,12 @@ const HhJobDoneModal = ({
                     ) : null}
                     {typeof alreadyInDb === 'number' && alreadyInDb > 0 ? (
                         <li>
-                            Уже в базе (skip): <strong>{alreadyInDb}</strong>
+                            Уже в базе на SERP: <strong>{alreadyInDb}</strong>
+                        </li>
+                    ) : null}
+                    {showProcessed ? (
+                        <li>
+                            Обработано: <strong>{processed}</strong>
                         </li>
                     ) : null}
                     <li>
