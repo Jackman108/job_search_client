@@ -89,6 +89,7 @@ export const navConfig: NavLinkConfig[] = [
         feature: 'tgOutreach',
     },
     { path: '/resume', labelKey: 'nav.resume', access: 'auth', group: 'tools' },
+    { path: '/analytics', labelKey: 'nav.analytics', access: 'auth', group: 'tools' },
     /** Always on: job-hunt / course-app (quizzes, tests) via REACT_APP_LEARN_URL. */
     { path: '/learning', labelKey: 'nav.learning', access: 'auth', group: 'tools' },
     { path: '/payments', labelKey: 'nav.payments', access: 'admin', group: 'admin' },

@@ -3,6 +3,9 @@ import type { AccessLevel } from '@utils';
 import type { OptionalFeature } from '@shared/config/features';
 
 const VacanciesTable = lazy(() => import('@features/vacancies/ui/VacanciesTable/VacanciesTable'));
+const VacancyAnalyticsPage = lazy(() =>
+    import('@features/vacancyAnalytics').then((m) => ({ default: m.VacancyAnalyticsPage })),
+);
 const FeedbackTable = lazy(() => import('@features/feedback/ui/FeedbackTable/FeedbackTable'));
 const ResumeSection = lazy(() => import('@features/resume/ui/ResumeSection/ResumeSection'));
 const LearningPage = lazy(() => import('@features/learning').then((m) => ({ default: m.LearningPage })));
@@ -38,6 +41,7 @@ export interface AppRouteConfig {
 
 export const routes: AppRouteConfig[] = [
     { path: '/', element: <VacanciesTable />, access: 'auth' },
+    { path: '/analytics', element: <VacancyAnalyticsPage />, access: 'auth' },
     { path: '/feedback', element: <FeedbackTable />, access: 'auth' },
     { path: '/sj', element: <SuperJobVacanciesPage />, access: 'auth', feature: 'superjob' },
     { path: '/sj/feedback', element: <SuperJobFeedbackPage />, access: 'auth', feature: 'superjob' },

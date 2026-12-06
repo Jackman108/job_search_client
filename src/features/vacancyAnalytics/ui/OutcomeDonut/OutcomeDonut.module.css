@@ -1,0 +1,85 @@
+.wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.svg {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.track {
+    fill: none;
+    stroke: var(--mh-border-subtle);
+}
+
+.success,
+.failed,
+.unknown {
+    fill: none;
+    stroke-linecap: butt;
+}
+
+.success {
+    stroke: var(--mh-accent, #3d8bfd);
+}
+
+.failed {
+    stroke: var(--mh-danger, #e35d5d);
+}
+
+.unknown {
+    stroke: var(--mh-text-muted);
+}
+
+.centerValue {
+    fill: var(--mh-text);
+    font-size: 28px;
+    font-weight: 650;
+    text-anchor: middle;
+}
+
+.centerLabel {
+    fill: var(--mh-text-muted);
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+.legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--mh-text);
+    font-size: 0.92rem;
+}
+
+.swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+    margin-right: 0.45rem;
+    vertical-align: middle;
+}
+
+.successSwatch {
+    background: var(--mh-accent, #3d8bfd);
+}
+
+.failedSwatch {
+    background: var(--mh-danger, #e35d5d);
+}
+
+.unknownSwatch {
+    background: var(--mh-text-muted);
+}
+
+.empty {
+    margin: 0;
+    color: var(--mh-text-muted);
+}
