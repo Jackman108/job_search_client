@@ -1,7 +1,8 @@
 import { FC, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useVacancyContext } from '@app/providers/vacancy/useVacancyContext';
 import styles from './VacanciesTable.module.css';
-import { ErrorAlert, Graph, StatusMessage, Tooltip, UnauthorizedMessage } from '@ui';
+import { ErrorAlert, StatusMessage, Tooltip, UnauthorizedMessage } from '@ui';
 import { TABLE_VACANCIES } from '@entities/vacancy';
 import { useFeedbackByVacancyId } from '@entities/feedback';
 import useTableHandlers from '@features/vacancies/hooks/useTableHandlers';
@@ -44,7 +45,12 @@ const VacanciesTable: FC = () => {
 
     return (
         <div className={styles.vacanciesTable}>
-            <h1>{TABLE_VACANCIES.tableTitle}</h1>
+            <div className={styles.tableHead}>
+                <h1>{TABLE_VACANCIES.tableTitle}</h1>
+                <Link to="/analytics" className={styles.analyticsLink}>
+                    Аналитика →
+                </Link>
+            </div>
             <Tooltip text={tooltipState.text} position={tooltipState.position} />
             {feedbackError && <ErrorAlert message={LOCALES.FEEDBACK_ERROR} />}
             {sortError && <ErrorAlert message={LOCALES.SORT_ERROR} />}
@@ -64,7 +70,6 @@ const VacanciesTable: FC = () => {
                     ))}
                 </tbody>
             </table>
-            <Graph vacancies={sortedData} />
         </div>
     );
 };

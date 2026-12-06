@@ -4,14 +4,34 @@
     color: var(--mh-text);
 }
 
+.tableHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0 0 0.85rem;
+}
+
 .vacanciesTable h1 {
     font-family: var(--mh-font-display);
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     text-align: left;
-    margin: 0 0 0.85rem;
+    margin: 0;
     color: var(--mh-text);
+}
+
+.analyticsLink {
+    color: var(--mh-accent, #3d8bfd);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.analyticsLink:hover {
+    text-decoration: underline;
 }
 
 .vacanciesTable table {
