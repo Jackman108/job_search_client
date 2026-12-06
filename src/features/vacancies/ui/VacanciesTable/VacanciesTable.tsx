@@ -55,21 +55,23 @@ const VacanciesTable: FC = () => {
             {feedbackError && <ErrorAlert message={LOCALES.FEEDBACK_ERROR} />}
             {sortError && <ErrorAlert message={LOCALES.SORT_ERROR} />}
 
-            <table>
-                <VacancyHeader handleSort={handleSort} getSortArrow={getSortArrow} />
-                <tbody>
-                    {sortedData.map((vacancy) => (
-                        <VacancyRow
-                            key={vacancy.id}
-                            vacancy={vacancy}
-                            feedback={getFeedbackForVacancy(vacancy)}
-                            onMouseEnter={handleMouseEnter}
-                            onMouseLeave={handleMouseLeave}
-                            onDelete={deleteVacancy}
-                        />
-                    ))}
-                </tbody>
-            </table>
+            <div className={styles.tableScroll}>
+                <table>
+                    <VacancyHeader handleSort={handleSort} getSortArrow={getSortArrow} />
+                    <tbody>
+                        {sortedData.map((vacancy) => (
+                            <VacancyRow
+                                key={vacancy.id}
+                                vacancy={vacancy}
+                                feedback={getFeedbackForVacancy(vacancy)}
+                                onMouseEnter={handleMouseEnter}
+                                onMouseLeave={handleMouseLeave}
+                                onDelete={deleteVacancy}
+                            />
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 };

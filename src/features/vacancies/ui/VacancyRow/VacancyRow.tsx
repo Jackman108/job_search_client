@@ -18,26 +18,32 @@ const VacancyRow: FC<VacancyRowProps> = ({ vacancy, feedback, onMouseEnter, onMo
 
     return (
         <tr className={styles.VacancyRow}>
-            <td>{vacancy.id}</td>
-            <td>
+            <td data-label={TABLE_VACANCIES.tableID}>{vacancy.id}</td>
+            <td data-label={TABLE_VACANCIES.tablePosition}>
                 <a href={vacancy.url_vacancy} target="_blank" rel="noopener noreferrer">
                     {vacancy.title_vacancy}
                 </a>
             </td>
-            <td>
+            <td data-label={TABLE_VACANCIES.tableCompany}>
                 <a href={vacancy.url_company} target="_blank" rel="noopener noreferrer">
                     {vacancy.title_company}
                 </a>
             </td>
-            <td>{vacancy.vacancy_status === 'true' ? TABLE_VACANCIES.tableResponded : TABLE_VACANCIES.tableMissed}</td>
-            <td>
+            <td data-label={TABLE_VACANCIES.tableResult}>
+                {vacancy.vacancy_status === 'true' ? TABLE_VACANCIES.tableResponded : TABLE_VACANCIES.tableMissed}
+            </td>
+            <td data-label={TABLE_VACANCIES.tableDate}>
                 <div className={styles.tableDate}>{vacancy.response_date_time}</div>
                 <div className={styles.tableDate}>{vacancy.response_date_date}</div>
             </td>
-            <td onMouseEnter={(e) => onMouseEnter(e, feedback?.feedback_text || null)} onMouseLeave={onMouseLeave}>
+            <td
+                data-label={TABLE_VACANCIES.feedbackStatus}
+                onMouseEnter={(e) => onMouseEnter(e, feedback?.feedback_text || null)}
+                onMouseLeave={onMouseLeave}
+            >
                 {status ? <span className={`${styles.badge} ${statusClass(status)}`}>{status}</span> : '—'}
             </td>
-            <td>
+            <td data-label={TABLE_VACANCIES.deletedButton} className={styles.actions}>
                 <Button variant="close" onClick={() => onDelete(vacancy.id)}>
                     {BUTTON_SYMBOL.deleteButton}
                 </Button>
