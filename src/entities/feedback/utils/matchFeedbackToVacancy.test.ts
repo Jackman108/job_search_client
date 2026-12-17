@@ -50,6 +50,14 @@ describe('matchFeedbackToVacancy', () => {
         expect(findFeedbackForVacancy(index, { id: 1, title_vacancy: 'DevOps-инженер' })?.id).toBe(2);
     });
 
+    it('prefers reject over invite for same title (terminal truth)', () => {
+        const index = buildFeedbackVacancyIndex([
+            fb({ id: 1, response_status: 'Приглашение', title_vacancy: 'DevOps-инженер' }),
+            fb({ id: 2, response_status: 'Отказ', title_vacancy: 'DevOps-инженер' }),
+        ]);
+        expect(findFeedbackForVacancy(index, { id: 1, title_vacancy: 'DevOps-инженер' })?.id).toBe(2);
+    });
+
     it('does not cross-match duplicate titles when company differs', () => {
         const index = buildFeedbackVacancyIndex([
             fb({

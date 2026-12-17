@@ -1,4 +1,3 @@
-import { feedbackStatusRank } from './feedbackStatusRank';
 import type { Feedback } from '../types/Feedback.types';
 
 /** Normalize title/company for vacancy↔feedback join when vacancy_id is missing. */
@@ -10,9 +9,22 @@ export function normalizeFeedbackKey(value: string | undefined | null): string {
         .trim();
 }
 
+/**
+ * Truth rank for Home match (align with worker pickBest): Отказ > archive > invite.
+ * Separate from `feedbackStatusRank` (table sort puts invites first).
+ */
+function terminalStatusRank(status: string | undefined | null): number {
+    const s = (status || '').toLowerCase();
+    if (/отказ/.test(s)) return 0;
+    if (/архив/.test(s)) return 1;
+    if (/приглаш|собеседован|интервью/.test(s)) return 2;
+    if (/просмотр/.test(s)) return 3;
+    return 4;
+}
+
 function preferFeedback(a: Feedback | undefined, b: Feedback): Feedback {
     if (!a) return b;
-    const byStatus = feedbackStatusRank(a.response_status) - feedbackStatusRank(b.response_status);
+    const byStatus = terminalStatusRank(a.response_status) - terminalStatusRank(b.response_status);
     if (byStatus !== 0) return byStatus < 0 ? a : b;
     const aTime = Date.parse(a.feedback_date || '') || 0;
     const bTime = Date.parse(b.feedback_date || '') || 0;
